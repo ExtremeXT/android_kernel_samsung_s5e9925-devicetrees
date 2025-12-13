@@ -340,7 +340,7 @@
 
 			g0s_panel_display_modes: g0s_panel_display_modes {
 				native-mode = <&g0s_panel_display_mode_1080x2340_120hs>;
-				exposed-mode = <&g0s_panel_display_mode_1080x2340_120hs &g0s_panel_display_mode_1080x2340_60hs_120hs &g0s_panel_display_mode_1080x2340_30hs_120hs &g0s_panel_display_mode_1080x2340_24hs_120hs &g0s_panel_display_mode_1080x2340_10hs_120hs &g0s_panel_display_mode_1080x2340_96hs &g0s_panel_display_mode_1080x2340_48hs_96hs &g0s_panel_display_mode_1080x2340_60hs &g0s_panel_display_mode_1080x2340_30hs_60hs &g0s_panel_display_mode_1080x2340_48hs &g0s_panel_display_mode_1080x2340_24hs_48hs &g0s_panel_display_mode_1080x2340_10hs_48hs &g0s_panel_display_mode_1080x2340_60ns &g0s_panel_display_mode_1080x2340_30ns>;
+				exposed-mode = <&g0s_panel_display_mode_1080x2340_120hs &g0s_panel_display_mode_1080x2340_60hs_120hs &g0s_panel_display_mode_1080x2340_30hs_120hs &g0s_panel_display_mode_1080x2340_24hs_120hs &g0s_panel_display_mode_1080x2340_60ns &g0s_panel_display_mode_1080x2340_30ns>;
 
 				g0s_panel_display_mode_1080x2340_120hs: g0s_panel_display_mode_1080x2340_120hs {
 					id = "1080x2340_120HS";

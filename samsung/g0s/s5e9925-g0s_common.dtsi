@@ -17,6 +17,7 @@
 #include "../max77705_charger.dtsi"
 #include "../battery_common.dtsi"
 #include "../input_booster_s5e9925.dtsi"
+#include "../sec_vib_inputff.dtsi"
 #include "../kq_mesh.dtsi"
 #include "../vibrator_vib_info.dtsi"
 

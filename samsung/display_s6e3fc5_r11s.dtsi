@@ -2867,7 +2867,7 @@
 
 			fc5_r11s_panel_display_modes: fc5_r11s_panel_display_modes {
 				native-mode = <&fc5_r11s_panel_display_mode_1080x2340_120hs>;
-				exposed-mode = <&fc5_r11s_panel_display_mode_1080x2340_120hs &fc5_r11s_panel_display_mode_1080x2340_60phs &fc5_r11s_panel_display_mode_1080x2340_60hs &fc5_r11s_panel_display_mode_1080x2340_30ns>;
+				exposed-mode = <&fc5_r11s_panel_display_mode_1080x2340_120hs &fc5_r11s_panel_display_mode_1080x2340_60phs &fc5_r11s_panel_display_mode_1080x2340_30ns>;
 
 				fc5_r11s_panel_display_mode_1080x2340_120hs: fc5_r11s_panel_display_mode_1080x2340_120hs {
 					id = "1080x2340_120HS";
@@ -2962,7 +2962,7 @@
 
 			fc3_r11s_panel_display_modes: fc3_r11s_panel_display_modes {
 				native-mode = <&fc3_r11s_panel_display_mode_1080x2340_120hs>;
-				exposed-mode = <&fc3_r11s_panel_display_mode_1080x2340_120hs &fc3_r11s_panel_display_mode_1080x2340_60phs &fc3_r11s_panel_display_mode_1080x2340_60hs &fc3_r11s_panel_display_mode_1080x2340_30ns>;
+				exposed-mode = <&fc3_r11s_panel_display_mode_1080x2340_120hs &fc3_r11s_panel_display_mode_1080x2340_60phs &fc3_r11s_panel_display_mode_1080x2340_30ns>;
 
 				fc3_r11s_panel_display_mode_1080x2340_120hs: fc3_r11s_panel_display_mode_1080x2340_120hs {
 					id = "1080x2340_120HS";

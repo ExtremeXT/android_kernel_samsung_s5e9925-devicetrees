@@ -23,9 +23,9 @@
 
 			bluetooth: bt_qca6490 {
 				compatible = "qcom,qca6490";
-				gpios = <&s2mps26_gpio 17 GPIO_ACTIVE_HIGH /* BT_EN */
-					 &gpc8 1 GPIO_ACTIVE_HIGH /* BT_WAKE */
-					 &gpa0 3 GPIO_ACTIVE_HIGH /* BT_HOST_WAKE */>;
+				kiwi,bt-en = <&s2mps26_gpio 17 GPIO_ACTIVE_HIGH>; /* BT_EN */
+				kiwi,bt-wake = <&gpc8 1 GPIO_ACTIVE_HIGH>; /* BT_WAKE */
+				kiwi,bt-hostwake = <&gpa0 3 GPIO_ACTIVE_HIGH>; /* BT_HOST_WAKE */
 				qcom,wl-reset-gpio = <&s2mps26_gpio 18 0>; /* WL_EN */
 				pinctrl-names = "default";
 				pinctrl-0 = <&bt_en &bt_btwake &bt_hostwake>;

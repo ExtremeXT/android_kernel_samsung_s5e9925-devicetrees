@@ -14,6 +14,20 @@
 				compatible = "samsung,sec_debug";
 				status = "okay";
 				memory-region = <&sec_debug_next>;
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_dprt {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_dprt {
+				compatible = "samsung,sec_debug_dprt";
+				status = "okay";
 				bdev_path = "/dev/block/by-name/debug";
 			};
 		};
@@ -59,6 +73,7 @@
 				compatible = "samsung,sec_debug_reset_reason";
 				power_off_src = "OVP", "OI", "LDO_OI", "RSV3", "RSV4", "RSV5", "RSV6", "RSV7", "SUB_OFF", "TSD", "TIMEOUT", "LDO_SYS_OK", "PWRHOLD", "WTSR_TOUT", "SMPL_TOUT", "UVLOB";
 				power_on_src = "RSV0", "RSV1", "RSV2", "RSV3", "INST_JIGON", "RSV5", "RSV6", "RSV7", "PWRON", "JIGONB", "ACOKB", "MRST", "ALARM1/2", "INST_ACOK", "SMPL", "WTSR";
+				rst_stat = "CLUSTER0_DBGRSTREQ0", "CLUSTER0_DBGRSTREQ1", "CLUSTER0_DBGRSTREQ2", "CLUSTER0_DBGRSTREQ3", "CLUSTER1_DBGRSTREQ0", "CLUSTER1_DBGRSTREQ1", "CLUSTER2_DBGRSTREQ0", "CLUSTER2_DBGRSTREQ1", "RSVD8", "RSVD9", "RSVD10", "RSVD11", "RSVD12", "RSVD13", "CLUSTER2_WARMRSTREQ0", "CLUSTER2_WARMRSTREQ1", "PINRESET", "RSVD17", "RSVD18", "RSVD19", "APM_CPU_WDTRESET", "APM_CPU_SYSRESET", "VTS_CPU_WDTRESET", "CHUB_WDTRESET", "CLUSTER0_WDTRESET", "CLUSTER2_WDTRESET", "AUD_CPU0_WDTRESET", "SSS_WDTRESET", "DBGCORE_CPU_WDTRESET", "WRESET", "SWRESET", "PORESET";
 			};
 		};
 	};

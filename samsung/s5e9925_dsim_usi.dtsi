@@ -10,20 +10,17 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	hs_pll_timing = <&dsim_hs_pll_timing>;
+	dsi-burst-cmd = <1>;
 
 	drmpanel0: drmpanel {
 		compatible = "samsung,mcd-panel-samsung-drv";
 		reset-gpios = <&gpc7 0 GPIO_ACTIVE_HIGH>;
 		dsim_mode = <&dsim_modes>;
 		reg = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ddi_rst>;
 	};
 };
-
-#if defined(R11S_HW_REV)
-&drmdecon0 {
-	partial-update = <0>;
-};
-#endif
 
 &usi_5 {
 	usi_v2_mode = "i2c";

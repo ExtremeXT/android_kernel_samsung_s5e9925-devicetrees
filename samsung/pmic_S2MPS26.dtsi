@@ -81,22 +81,22 @@
 				pmic-gpio,drive-strength = <0>;
 			};
 
-			pinctrl_auxoe: pinctrl-auxoe {
-
-				aux_oe: aux-oe {
-					pins = "gpio_s0";
-					pmic-gpio,pull-disable;
-					pmic-gpio,output-high;
-				};
+			aux_sw_oe: aux_sw_oe {
+				pins = "gpio_s0";
+				pmic-gpio,pull-disable;
+				pmic-gpio,output-low;
+				pmic-gpio,drive-strength = <2>;
+				samsung,pin-con-pdn = <3>;
+				samsung,pin-pud-pdn = <0>;
 			};
 
-			pinctrl_sbusel: pinctrl-subsel {
-
-				sbu_sel: sbu-sel {
-					pins = "gpio_s1";
-					pmic-gpio,pull-disable;
-					pmic-gpio,output-low;
-				};
+			sbu_sw_sel: sbu_sw_sel {
+				pins = "gpio_s1";
+				pmic-gpio,pull-disable;
+				pmic-gpio,output-low;
+				pmic-gpio,drive-strength = <2>;
+				samsung,pin-con-pdn = <3>;
+				samsung,pin-pud-pdn = <0>;
 			};
 
 #if defined(B0S_HW_REV) && B0S_HW_REV < 21

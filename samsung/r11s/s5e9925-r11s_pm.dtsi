@@ -7,6 +7,14 @@
 #include "../s5e9925-sec_pm_common.dtsi"
 #include "s5e9925-r11s_pm_thermistor.dtsi"
 
+&hsi2c5_bus {
+	samsung,pins = "gpp2-2", "gpp2-3";
+	samsung,pin-function = <3>;
+	samsung,pin-pud = <0>;
+	samsung,pin-drv = <0>;
+	samsung,pin-pud-pdn = <0>;
+};
+
 &hsi2c_5 {
 	#address-cells = <0x03>;
 	#size-cells = <0>;

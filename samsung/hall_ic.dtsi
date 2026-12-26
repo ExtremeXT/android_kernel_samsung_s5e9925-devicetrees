@@ -18,12 +18,14 @@
 		hall: hall {
 			event = <21>;
 			gpios = <&gpa1>, <3 1>;
+			flags = <0x01>;
 		};
 
 #if !defined(R11S_HW_REV)
 		certify_hall: certify_hall {
 			event = <27>;
 			gpios = <&gpa1>, <1 1>;
+			flags = <0x01>;
 		};
 #endif
 	};

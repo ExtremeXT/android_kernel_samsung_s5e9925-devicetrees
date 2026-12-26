@@ -13,6 +13,17 @@
 	fragment@model {
 		target-path = "/";
 		__overlay__ {
+#if defined(R11S_HW_REV)
+			sec_pm_debug {
+				compatible = "samsung,sec-pm-debug";
+				status = "okay";
+			};
+
+			secgpio_dvs {
+				compatible = "samsung,s5e9925-secgpio-dvs";
+				status = "okay";
+			};
+#else
 			secgpio_dvs {
 				compatible = "samsung,s5e9925-secgpio-dvs";
 				status = "okay";
@@ -22,6 +33,7 @@
 				compatible = "samsung,sec-pm-debug";
 				status = "okay";
 			};
+#endif
 		}; /* end of __overlay__ */
 	}; /* end of fragment */
 }; /* end of root */

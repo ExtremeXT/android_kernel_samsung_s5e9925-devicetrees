@@ -134,9 +134,7 @@
 				sbi_sys_rev_pos = <6>;
 				sbi_pda_active_mask = <0x1>;
 				sbi_pda_active_pos = <5>;
-				sbi_tx_flowctl_mask = <0x1>;
-				sbi_tx_flowctl_pos = <3>;
-				sbi_ap_status_mask = <0x1>;
+				sbi_ap_status_mask = <0xf>;
 				sbi_ap_status_pos = <1>;
 
 				/* Status bit info for mbx_cp2ap_united_status */
@@ -631,24 +629,6 @@
 						region,size = <4194304>;
 						/* Cached information is defined by ddm itself */
 					};
-#if defined(R11S_HW_REV)
-					cp_state {
-						region,name = "CP_STATE";
-						region,index = <13>;
-						region,rmem = <1>;
-						region,offset = <0x0A000000>;
-						region,size = <16384>;
-						region,cached = <0>;
-					};
-					btl {
-						region,name = "BTL";
-						region,index = <SHMEM_BTL>;
-						region,rmem = <1>;
-						region,offset = <0x0A004000>;
-						region,size = <33538048>;
-						region,cached = <0>;
-					};
-#else
 					btl {
 						region,name = "BTL";
 						region,index = <SHMEM_BTL>;
@@ -657,7 +637,6 @@
 						region,size = <33554432>;
 						region,cached = <0>;
 					};
-#endif
 					btle {
 						region,name = "BTLE";
 						region,index = <SHMEM_BTL_EXT>;

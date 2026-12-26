@@ -8,244 +8,396 @@
 	input_booster {
 		status = "okay";
 		compatible = "input_booster";
+		resValcount = "3";
 		max_resource_count = "7";
 		max_cluster_count = "3";
-		#address-cells = <1>;
+		#address-cells = <0x01>;
 		#size-cells = <0>;
 		cpu_cluster_policy = "7,4,0";
 		ib_release_values = "0,0,0,0,0,0,0";
-		allowed_resources = "0,3,4";
+		allowed_resources = "0,3,5";
 
-		booster_key@1 {
-			input_booster,label = "key";
-			input_booster,type = <0>;
-			input_booster,head_time = <500>;
-			input_booster,tail_time = <0>;
+		booster@1 {
+			booster,label = "Disable_Mode";
+			booster,mode = "1";
 
-			inputbooster,resource {
-				compatible = "resource";
+			booster_key@1 {
+				input_booster,label = "Touch_Disable";
+				input_booster,type = <2>;
+				input_booster,head_time = <0>;
+				input_booster,tail_time = <0>;
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 0>;
-				};
+				input_booster,resource {
+					compatible = "resource";
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <0 0>;
-				};
-
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
+					resource@1 {
+						resource,label = "CPU";
+						resource,id = "0";
+						resource,value = <0 0>;
+					};
 				};
 			};
 		};
 
-		booster_key@2 {
-			input_booster,label = "touchkey";
-			input_booster,type = <1>;
-			input_booster,head_time = <0>;
-			input_booster,tail_time = <200>;
+		booster@2 {
+			booster,label = "Sip_Mode";
+			booster,mode = "2";
 
-			inputbooster,resource {
-				compatible = "resource";
+			booster_key@1 {
+				input_booster,label = "sip_touch";
+				input_booster,type = <2>;
+				input_booster,head_time = <200>;
+				input_booster,tail_time = <0>;
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 0>;
-				};
+				input_booster,resource {
+					compatible = "resource";
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <0 0>;
-				};
+					resource@1 {
+						resource,label = "CPU";
+						resource,id = "0";
+						resource,value = <1344000 0>;
+					};
 
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
-				};
-			};
-		};
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 0>;
+					};
 
-		booster_key@3 {
-			input_booster,label = "touch";
-			input_booster,type = <2>;
-			input_booster,head_time = <130>;
-			input_booster,tail_time = <500>;
-
-			inputbooster,resource {
-				compatible = "resource";
-
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 1152000>;
-				};
-
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 1014000>;
-				};
-
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 0>;
+					};
 				};
 			};
 		};
 
-		booster_key@4 {
-			input_booster,label = "multitouch";
-			input_booster,type = <3>;
-			input_booster,head_time = <1000>;
-			input_booster,tail_time = <500>;
+		booster@3 {
+			booster,label = "Game_Mode";
+			booster,mode = "3";
 
-			inputbooster,resource {
-				compatible = "resource";
+			booster_key@1 {
+				input_booster,label = "GAME_MT";
+				input_booster,type = <3>;
+				input_booster,head_time = <0>;
+				input_booster,tail_time = <0>;
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1920000 1344000>;
+				input_booster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "CPU";
+						resource,id = "0";
+						resource,value = <0 0>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <0 0>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <0 0>;
+					};
 				};
+			};
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 1014000>;
-				};
+			booster_key@2 {
+				input_booster,label = "GAME_TOUCH";
+				input_booster,type = <2>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <500>;
 
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "CPU";
+						resource,id = "0";
+						resource,value = <0 0>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <0 0>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
 				};
 			};
 		};
 
-		booster_key@5 {
-			input_booster,label = "keyboard";
-			input_booster,type = <4>;
-			input_booster,head_time = <130>;
-			input_booster,tail_time = <0>;
+		booster@4 {
+			booster,label = "input_booster";
+			booster,mode = "0";
 
-			inputbooster,resource {
-				compatible = "resource";
+			booster_key@1 {
+				input_booster,label = "key";
+				input_booster,type = <0>;
+				input_booster,head_time = <500>;
+				input_booster,tail_time = <0>;
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 1344000>;
-				};
+				inputbooster,resource {
+					compatible = "resource";
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 1014000>;
-				};
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 0>;
+					};
 
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
-				};
-			};
-		};
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 0>;
+					};
 
-		booster_key@6 {
-			input_booster,label = "mouse";
-			input_booster,type = <5>;
-			input_booster,head_time = <130>;
-			input_booster,tail_time = <500>;
-
-			inputbooster,resource {
-				compatible = "resource";
-
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 768000>;
-				};
-
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 1014000>;
-				};
-
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 0>;
+					};
 				};
 			};
-		};
 
-		booster_key@7 {
-			input_booster,label = "mouse_wheel";
-			input_booster,type = <6>;
-			input_booster,head_time = <130>;
-			input_booster,tail_time = <0>;
+			booster_key@2 {
+				input_booster,label = "touchkey";
+				input_booster,type = <1>;
+				input_booster,head_time = <200>;
+				input_booster,tail_time = <0>;
 
-			inputbooster,resource {
-				compatible = "resource";
+				inputbooster,resource {
+					compatible = "resource";
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 0>;
-				};
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 0>;
+					};
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 0>;
-				};
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 0>;
+					};
 
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
-				};
-			};
-		};
-
-		booster_key@8 {
-			input_booster,label = "pen_hover";
-			input_booster,type = <7>;
-			input_booster,head_time = <130>;
-			input_booster,tail_time = <500>;
-
-			inputbooster,resource {
-				compatible = "resource";
-
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1344000 960000>;
-				};
-
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <0 0>;
-				};
-
-				resource@5 {
-					resource,label = "int";
-					resource,value = <0 0>;
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 0>;
+					};
 				};
 			};
-		};
 
-		booster_key@9 {
-			input_booster,label = "pen";
-			input_booster,type = <8>;
-			input_booster,head_time = <200>;
-			input_booster,tail_time = <600>;
+			booster_key@3 {
+				input_booster,label = "touch";
+				input_booster,type = <2>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <500>;
 
-			inputbooster,resource {
-				compatible = "resource";
+				inputbooster,resource {
+					compatible = "resource";
 
-				resource@1 {
-					resource,label = "cluster2";
-					resource,value = <1728000 1152000>;
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 1152000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
 				};
+			};
 
-				resource@4 {
-					resource,label = "mif";
-					resource,value = <1014000 1014000>;
+			booster_key@4 {
+				input_booster,label = "multitouch";
+				input_booster,type = <3>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <500>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1920000 1344000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
 				};
+			};
 
-				resource@5 {
-					resource,label = "bimc";
-					resource,value = <0 0>;
+			booster_key@5 {
+				input_booster,label = "keyboard";
+				input_booster,type = <4>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <0>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 1344000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
+				};
+			};
+
+			booster_key@6 {
+				input_booster,label = "MOUSE";
+				input_booster,type = <5>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <500>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 768000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
+				};
+			};
+
+			booster_key@7 {
+				input_booster,label = "mouse_wheel";
+				input_booster,type = <6>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <0>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 0>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 0>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 0>;
+					};
+				};
+			};
+
+			booster_key@8 {
+				input_booster,label = "pen_hover";
+				input_booster,type = <7>;
+				input_booster,head_time = <130>;
+				input_booster,tail_time = <500>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1344000 960000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
+				};
+			};
+
+			booster_key@9 {
+				input_booster,label = "pen";
+				input_booster,type = <8>;
+				input_booster,head_time = <200>;
+				input_booster,tail_time = <600>;
+
+				inputbooster,resource {
+					compatible = "resource";
+
+					resource@1 {
+						resource,label = "cluster2";
+						resource,id = "0";
+						resource,value = <1728000 1152000>;
+					};
+
+					resource@4 {
+						resource,label = "mif";
+						resource,id = "3";
+						resource,value = <1014000 1014000>;
+					};
+
+					resource@6 {
+						resource,label = "level";
+						resource,id = "5";
+						resource,value = <1 1>;
+					};
 				};
 			};
 		};

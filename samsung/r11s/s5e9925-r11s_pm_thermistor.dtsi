@@ -68,6 +68,18 @@
 				io-channel-names = "adc-lp-temp";
 				io-channel-ranges;
 			};
+
+			sec_thermistor_12: sec_thermistor@12 {
+				compatible = "samsung,sec-thermistor";
+				status = "okay";
+				thermistor_name = "sec-mmw-thermistor";
+				id = <5>;
+				adc_array = <372 476 650 775 959 1168 1413 1640 1925 2119 2351 2597 2776 2958 3121 3262 3386 3495 3582 3660 3741 3820 3850>;
+				temp_array = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+				io-channels = <&s2mps25_gpadc 12>;
+				io-channel-names = "adc-mmw-temp";
+				io-channel-ranges;
+			};
 		};
 	};
 };

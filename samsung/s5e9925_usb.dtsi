@@ -23,6 +23,7 @@
 	vdd_ldo16s-supply = <&s_l16_reg>;
 };
 
+#if !defined(R11S_HW_REV)
 &pinctrl_7 {
 	usb3p1_con_sel: usb3p1-con-sel {
 		samsung,pins = "gpc7-1";
@@ -33,13 +34,18 @@
 		samsung,pin-pud-pdn = <3>;
 	};
 };
+#endif
 
 &usbdrd_phy0 {
 	status = "okay";
 	pinctrl-names = "default";
+#if !defined(R11S_HW_REV)
 	pinctrl-0 = <&usb3p1_con_sel>;
+#endif
 	phy,gpio_phy_port = <&gpc7 1 0>;
+#if !defined(R11S_HW_REV)
 	hs_tune_param = <&usb_hs_tune>;
+#endif
 	ss_tune_param = <&usb_ss_tune>;
 
 	vdd_ldo5-supply = <&l5_reg>;

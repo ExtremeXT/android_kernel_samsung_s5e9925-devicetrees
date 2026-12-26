@@ -739,6 +739,13 @@
 				};
 			}; /* end of sound */
 
+			sec-audio-exynos {
+				compatible = "samsung,audio-exynos";
+				abox_dbg_size_min = <6291456>;
+				abox_slog_size_min = <0>;
+				status = "okay";
+			};
+
 			sec-audio-sysfs {
 				compatible = "samsung,audio-sysfs";
 				status = "okay";
@@ -751,6 +758,11 @@
 				status = "okay";
 				abox_dbg_size_min = <6291456>;
 				abox_slog_size_min = <0>;
+			};
+
+			snd-debug-proc {
+				compatible = "samsung,snd-debug-proc";
+				status = "okay";
 			};
 		}; /* end of __overlay__ */
 	}; /* end of fragment */

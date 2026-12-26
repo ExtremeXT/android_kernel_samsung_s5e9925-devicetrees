@@ -24,6 +24,24 @@
 			samsung,npins = <26>;
 			status = "okay";
 
+			aux_sw_oe: aux_sw_oe {
+				pins = "gpio_s0";
+				pmic-gpio,output-low;
+				pmic-gpio,pull-disable;
+				pmic-gpio,drive-strength = <2>;
+				samsung,pin-con-pdn = <3>;
+				samsung,pin-pud-pdn = <0>;
+			};
+
+			sbu_sw_sel: sbu_sw_sel {
+				pins = "gpio_s1";
+				pmic-gpio,output-low;
+				pmic-gpio,pull-disable;
+				pmic-gpio,drive-strength = <2>;
+				samsung,pin-con-pdn = <3>;
+				samsung,pin-pud-pdn = <0>;
+			};
+
 			nfc_en: nfc_en {
 				pins = "gpio_s10";
 				pmic-gpio,output-low;
@@ -57,24 +75,6 @@
 				pins = "gpio_s12";
 				pmic-gpio,output-low;
 				pmic-gpio,pull-disable;
-			};
-
-			pinctrl_auxoe: pinctrl-auxoe {
-
-				aux_oe: aux-oe {
-					pins = "gpio_s0";
-					pmic-gpio,pull-disable;
-					pmic-gpio,output-high;
-				};
-			};
-
-			pinctrl_sbusel: pinctrl-subsel {
-
-				sbu_sel: sbu-sel {
-					pins = "gpio_s1";
-					pmic-gpio,pull-disable;
-					pmic-gpio,output-low;
-				};
 			};
 
 			pinctrl_bten: pinctrl-bten {
@@ -274,7 +274,7 @@
 			s_l17_reg: LDO17 {
 				regulator-name = "vdd_ldo17s";
 				regulator-min-microvolt = <3000000>;
-				regulator-max-microvolt = <3000000>;
+				regulator-max-microvolt = <3375000>;
 				regulator-ramp-delay = <12000>;
 				regulator-initial-mode = <3>;
 			};

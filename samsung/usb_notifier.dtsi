@@ -6,6 +6,17 @@
  *              http://www.samsung.com
  */
 
+#if defined(R11S_HW_REV)
+&smd {
+	usb_notifier {
+		compatible = "samsung,usb-notifier";
+		udc = <&udc>;
+		status = "okay";
+		disable_host_wakelock;
+		disable_device_wakelock;
+	};
+};
+#else
 / {
 	fragment@model {
 		target-path = "/";
@@ -17,7 +28,9 @@
 				status = "okay";
 				usb-ldocontrol = <6>; /* s5e9925 */
 				disable_host_wakelock;
+				disable_device_wakelock;
 			};
 		};
 	};
 };
+#endif

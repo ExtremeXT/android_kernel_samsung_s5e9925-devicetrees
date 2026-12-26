@@ -11,6 +11,7 @@
 		target-path = "/";
 
 		__overlay__ {
+#if !defined(R11S_HW_REV)
 			usb_hs_tune: hs_tune_phy {
 				status = "disabled";
 				hs_tune_cnt = <12>;
@@ -76,6 +77,7 @@
 					tune_value = <0xffffffff 0xffffffff>;
 				};
 			};
+#endif
 
 			usb_ss_tune: ss_tune {
 				status = "disabled";
@@ -94,7 +96,11 @@
 
 				ss_tune3 {
 					tune_name = "tx_eq_post_g1";
+#if defined(R11S_HW_REV)
+					tune_value = <0xffffffff 0xffffffff>;
+#else
 					tune_value = <0xc 0xc>;
+#endif
 				};
 
 				ss_tune4 {
@@ -104,7 +110,11 @@
 
 				ss_tune5 {
 					tune_name = "tx_eq_main_g1";
+#if defined(R11S_HW_REV)
+					tune_value = <0xffffffff 0xffffffff>;
+#else
 					tune_value = <0x32 0x32>;
+#endif
 				};
 
 				ss_tune6 {
@@ -114,7 +124,11 @@
 
 				ss_tune7 {
 					tune_name = "tx_vswing_lvl";
+#if defined(R11S_HW_REV)
+					tune_value = <0xffffffff 0xffffffff>;
+#else
 					tune_value = <0x7 0x7>;
+#endif
 				};
 
 				ss_tune8 {

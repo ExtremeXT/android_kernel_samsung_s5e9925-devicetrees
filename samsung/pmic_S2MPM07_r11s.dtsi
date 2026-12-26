@@ -20,35 +20,6 @@
 			#gpio-cells = <2>;
 			samsung,npins = <8>;
 			status = "okay";
-			pinctrl-names = "default";
-			pinctrl-0 = <&initial07>;
-
-			initial07: initial-state {
-
-				intposer_det_1: intposer_det_1 {
-					pins = "gpio_r1";
-					pmic-gpio,input-enable;
-					pmic-gpio,pull-up;
-				};
-
-				intposer_det_2: intposer_det_2 {
-					pins = "gpio_r2";
-					pmic-gpio,input-enable;
-					pmic-gpio,pull-up;
-				};
-
-				intposer_det_3: intposer_det_3 {
-					pins = "gpio_r3";
-					pmic-gpio,input-enable;
-					pmic-gpio,pull-up;
-				};
-
-				intposer_det_4: intposer_det_4 {
-					pins = "gpio_r4";
-					pmic-gpio,input-enable;
-					pmic-gpio,pull-up;
-				};
-			};
 		};
 
 		regulators {

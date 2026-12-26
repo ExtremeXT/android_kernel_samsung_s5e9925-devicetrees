@@ -20,6 +20,7 @@
 			#address-cells = <2>;
 			#size-cells = <1>;
 
+#if !defined(R11S_HW_REV)
 			model = "S5E9925";
 
 			sec_reloc_gpio: samsung,reloc_gpio {
@@ -29,31 +30,27 @@
 				sec,gpio-label = "reloc_gpio";
 				sec,reloc-base = <0>;
 			};
+#endif
+
+			sec_usb_cb {
+				compatible = "samsung,sec_usb_cb";
+				status = "okay";
+			};
+
+			sec_usb_hook {
+				compatible = "samsung,sec_usb_hook";
+				status = "okay";
+			};
+
+			ufs-sec-driver {
+				compatible = "samsung,ufs-sec-driver";
+				status = "okay";
+			};
 		}; /* end of __overlay__ */
 	}; /* end of fragment */
 }; /* end of root */
 
 &ufs {
-	/* CONFIG_SEC_UFS_WB_FEATURE */
-	/* default WB configuration */
-	sec,wb-enable;
-
-	/* up threshold for WB on */
-	sec,wb-up-threshold-block = <3072>;
-	sec,wb-up-threshold-rqs = <30>;
-
-	/* down threshold for WB off */
-	sec,wb-down-threshold-block = <1536>;
-	sec,wb-down-threshold-rqs = <25>;
-
-	sec,wb-disable-threshold-lt = <9>;
-
-	sec,wb-on-delay-ms = <92>;
-	sec,wb-off-delay-ms = <4500>;
-
-	/*UFS STREAM ID*/
-	sec,streamid-enable;
-
 	vcc-supply = <&l18_reg>;
 	vccq-supply = <&l19_reg>;
 };

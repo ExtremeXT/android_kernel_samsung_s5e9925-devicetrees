@@ -8,10 +8,8 @@
 #include "../max77705_charger.dtsi"
 #include "../battery_r11s.dtsi"
 #include "../vibrator_vib_info.dtsi"
-#include "../abc_detect_conn_r11s.dtsi"
 #include "../input_booster_s5e9925.dtsi"
 #include "../sec_vib_inputff.dtsi"
-#include "../kq_mesh.dtsi"
 
 #include "../s5e9925_samsung_debug.dtsi"
 #include "../display_s6e3fc5_r11s.dtsi"
@@ -54,12 +52,11 @@
 #include "../s5e9925_common.dtsi"
 #include "../s5e9925-universal9925-cp-s5133ap-sipc.dtsi"
 #include "../s5e9925-universal9925-dit.dtsi"
+#include "../s5e9925-universal9925-display-timing.dtsi"
 #include "../exynos_gpio_config_macros.dtsi"
 #include "../s5e9925-sec_dp.dtsi"
 #include "../s5e9925-dsim_pll_timing.dtsi"
 #include "s5e9925-r11s_sound.dtsi"
-#include "../s5e9925-argos.dtsi"
-#include "../s5e9925_wakeup_cpu_allocator.dtsi"
 
 / {
 	fragment@model {
@@ -68,7 +65,7 @@
 		__overlay__ {
 			#address-cells = <2>;
 			#size-cells = <1>;
-			model = "Samsung R11S board based on S5E9925";
+			model = "Samsung S5E9925 board based on S5E9925";
 		};
 	};
 };
@@ -78,14 +75,3 @@
 #include "../s5e9925_usb.dtsi"
 #include "../s5e9925_dsim_usi.dtsi"
 #include "../s5e9925_aud_pinctrl.dtsi"
-
-&gpa2 {
-	interrupts = <GIC_SPI EXT_INTA2_OUT0 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT1 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT2 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT3 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI 937 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT5 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT6 IRQ_TYPE_LEVEL_HIGH 0>,
-		     <GIC_SPI EXT_INTA2_OUT7 IRQ_TYPE_LEVEL_HIGH 0>;
-};

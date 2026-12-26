@@ -36,6 +36,8 @@
 #else
 				wlan-clk-req-gpio = <&gpa1 7 0>;
 #endif
+				qcom,wlan-rc-num = <0>;
+				qcom,wlan-ramdump-dynamic = <0x420000>;
 				qcom,wlan-cbc-enabled;
 				qcom,same-dt-multi-dev;
 				qcom,wlan;

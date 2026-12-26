@@ -9,5 +9,8 @@
 		charger,fac_vsys = <3800>;
 		charger,enable_sysovlo_irq;
 		charger,fsw = <0>;
+#if defined(R11S_HW_REV)
+		charger,fac_vchgin_reg = <1>;
+#endif
 	};
 };

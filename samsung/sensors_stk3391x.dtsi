@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+
+	als_rear_int {
+
+		als_rear_int_active: als_rear_int_active {
+			samsung,pins = "gpa2-7";
+			samsung,pin-function = <15>;
+			samsung,pin-pud = <0>;
+			samsung,pin-drv = <0>;
+		};
+
+		als_rear_int_suspend: als_rear_int_suspend {
+			samsung,pins = "gpa2-7";
+			samsung,pin-function = <0>;
+			samsung,pin-pud = <0>;
+			samsung,pin-drv = <0>;
+		};
+	};
+};
+
+&hsi2c_28 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	stk@45 {
+		compatible = "stk,stk3a8x";
+		reg = <0x45>;
+		interrupt-parent = <&pinctrl_0>;
+		interrupts = <&gpa2 7 0>;
+		pinctrl-names = "default", "sleep", "active";
+		pinctrl-0 = <&als_rear_int_active>;
+		pinctrl-1 = <&als_rear_int_suspend>;
+		pinctrl-2 = <&als_rear_int_active>;
+		stk,irq-gpio = <&gpa2 7 0>;
+		stk,als_scale = <1000>;
+		vdd_1p8-supply = <&l21_reg>;
+		vbus_1p8-supply = <&l23_reg>;
+	};
+};

@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+
+	motor_int_default: motor-int {
+		samsung,pins = "gpa2-2";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <3>;
+	};
+};
+
+&pinctrl_7 {
+
+	motor_rst_default: motor-rst {
+		samsung,pins = "gpg0-0";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&hsi2c_19 {
+	status = "ok";
+	i2c-scl-hz = <400000>;
+
+	aw8622x: aw8622x_haptic@58 {
+		reg = <0x58>;
+		compatible = "awinic,aw8622x_haptic";
+		pinctrl-names = "default";
+		pinctrl-0 = <&motor_int_default &motor_rst_default>;
+		reset-gpio = <&gpg0 0 0>;
+		irq-gpio = <&gpa2 2 0>;
+		vib_mode = <2>;
+		vib_f0_pre = <1700>;
+		vib_lra_vrms = <900>;
+		vib_d2s_gain = <7>;
+		vib_cont_brk_gain = <7>;
+		vib_cont_brk_time = <5>;
+		vib_cont_drv1_lvl = <127>;
+		vib_cont_drv1_time = <4>;
+		vib_cont_drv2_time = <20>;
+		vib_cont_track_margin = <15>;
+		samsung,max_level_gain = <128>;
+		vib_f0_cali_percen = <7>;
+		vib_is_enabled_auto_brk;
+		status = "okay";
+	};
+};

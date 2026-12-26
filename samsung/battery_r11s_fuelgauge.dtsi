@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	max77705_fuelgauge: max77705-fuelgauge {
+		status = "okay";
+		fuelgauge,fuel_alert_soc = <1>;
+		fuelgauge,jig_gpio = <&gpa3 6 0>;
+		fuelgauge,jig_low_active;
+		fuelgauge,capacity_max = <1000>;
+		fuelgauge,capacity_max_margin = <300>;
+		fuelgauge,capacity_min = <0>;
+		fuelgauge,capacity_calculation_type = <92>;
+		fuelgauge,repeated_fuelalert;
+		fuelgauge,using_temp_compensation;
+		fuelgauge,low_temp_limit = <100>;
+		fuelgauge,vempty_recover_time = <180>;
+		fuelgauge,using_hw_vempty;
+		fuelgauge,sw_v_empty_voltage = <3200>;
+		fuelgauge,sw_v_empty_voltage_cisd = <3100>;
+		fuelgauge,sw_v_empty_recover_voltage = <3480>;
+		fuelgauge,fg_resistor = <5>;
+		fuelgauge,bat_id_gpio = <&s2mps26_gpio 9 0>;
+		fuelgauge,lost_soc_trig_soc = <1000>;
+		fuelgauge,lost_soc_trig_d_soc = <20>;
+		fuelgauge,lost_soc_trig_scale = <2>;
+		fuelgauge,lost_soc_guarantee_soc = <30>;
+		fuelgauge,lost_soc_min_vol = <3200>;
+
+		battery_params {
+			battery0,v_empty = <42337>;
+			battery0,v_empty_origin = <32084>;
+			battery0,capacity = <1679>;
+			battery0,fg_reset_wa_data = <1679 12800 419 46 6687>;
+			battery0,data_ver = <3>;
+			battery0,selected_reg = <2 32640 18 16640 30 559 33 25088 34 7680 42 574 44 58337 45 10510 46 1024 47 1 50 3200 51 65535 55 1504 66 2560 180 32640 184 0 185 107 186 2316>;
+			battery1,v_empty = <42337>;
+			battery1,v_empty_origin = <32084>;
+			battery1,capacity = <1678>;
+			battery1,fg_reset_wa_data = <1678 12800 419 44 6175>;
+			battery1,data_ver = <2>;
+			battery1,selected_reg = <2 32640 18 15872 30 559 33 25088 34 7552 42 572 44 58337 45 10510 46 1024 47 1 50 3456 51 65535 55 1504 66 2688 180 32640 184 0 185 107 186 2316>;
+		};
+	};
+};

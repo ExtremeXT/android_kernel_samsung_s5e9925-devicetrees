@@ -631,6 +631,24 @@
 						region,size = <4194304>;
 						/* Cached information is defined by ddm itself */
 					};
+#if defined(R11S_HW_REV)
+					cp_state {
+						region,name = "CP_STATE";
+						region,index = <13>;
+						region,rmem = <1>;
+						region,offset = <0x0A000000>;
+						region,size = <16384>;
+						region,cached = <0>;
+					};
+					btl {
+						region,name = "BTL";
+						region,index = <SHMEM_BTL>;
+						region,rmem = <1>;
+						region,offset = <0x0A004000>;
+						region,size = <33538048>;
+						region,cached = <0>;
+					};
+#else
 					btl {
 						region,name = "BTL";
 						region,index = <SHMEM_BTL>;
@@ -639,6 +657,7 @@
 						region,size = <33554432>;
 						region,cached = <0>;
 					};
+#endif
 					btle {
 						region,name = "BTLE";
 						region,index = <SHMEM_BTL_EXT>;

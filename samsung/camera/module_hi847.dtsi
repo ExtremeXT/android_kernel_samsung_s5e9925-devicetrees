@@ -1,0 +1,514 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@camera {
+		target-path = "/";
+
+		__overlay__ {
+			is_sensor_hi847: is_sensor_hi847@21 {
+				compatible = "samsung,sensor-module";
+				sensor_id = <217>;
+				active_width = <3264>;
+				active_height = <2448>;
+				margin_left = <0>;
+				margin_right = <0>;
+				margin_top = <0>;
+				margin_bottom = <0>;
+				max_framerate = <60>;
+				bitwidth = <10>;
+				use_retention_mode = <0>;
+				sensor_maker = "HYNIX";
+				sensor_name = "HI847";
+				setfile_name = "setfile_hi847.bin";
+				status = "okay";
+				pinctrl-names = "pin0", "pin1", "pin2", "release";
+				pinctrl-0;
+				pinctrl-1 = <&sensor_mclk3_out>;
+				pinctrl-2 = <&sensor_mclk3_fn>;
+				pinctrl-3;
+				position = <2>;
+				id = <2>;
+				mclk_ch = <3>;
+				mclk_freq = <19200>;
+				sensor_i2c_ch = <2>;
+				rom_type = <0x02>;
+				rom_id = <0x04>;
+				rom_cal_index = <0x00>;
+				rom_dualcal_id = <0x04>;
+				rom_dualcal_index = <0x00>;
+
+				af {
+					product_name = <18>;
+					i2c_ch = <3>;
+				};
+
+				flash {
+					product_name = <21>;
+				};
+
+				preprocessor {
+					product_name = <100>;
+				};
+
+				mcu {
+					product_name = <2>;
+				};
+
+				laser_af {
+					product_name = <100>;
+				};
+
+				vc_extra {
+					stat0;
+					stat1 = <1200 305 200 600 2>;
+					stat2;
+					stat3 = <1201 305 200 600 2>;
+					stat_vc = <2>;
+				};
+
+				modes {
+
+					mode0 {
+						common = <3264 2448 30 0 0 3 912 2 0 4 0>;
+						vc0 = <0x00 0x2b 0xcc0 0x990 0x2b 0x00 0xcc0 0x990>;
+						vc1 = <0x02 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc2 = <0x01 0x22b 0xc8 0x258 0x22b 0x01 0xc8 0x258>;
+						vc3 = <0x03 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+
+						option {
+							votf = <0>;
+						};
+					};
+
+					mode1 {
+						common = <3264 1836 30 0 1 3 912 2 0 4 0>;
+						vc0 = <0x00 0x2b 0xcc0 0x72c 0x2b 0x00 0xcc0 0x72c>;
+						vc1 = <0x02 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc2 = <0x01 0x22b 0xc8 0x1c0 0x22b 0x01 0xc8 0x1c0>;
+						vc3 = <0x03 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+
+						option {
+							votf = <0>;
+						};
+					};
+
+					mode2 {
+						common = <1632 1224 30 0 2 3 456 2 0 5>;
+						vc0 = <0x00 0x2b 0x660 0x4c8 0x2b 0x00 0x660 0x4c8>;
+						vc1 = <0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc2 = <0x02 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc3 = <0x03 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+
+						option {
+							votf = <0>;
+						};
+					};
+
+					mode3 {
+						common = <1632 1224 60 0 3 3 456 2 0 5>;
+						vc0 = <0x00 0x2b 0x660 0x4c8 0x2b 0x00 0x660 0x4c8>;
+						vc1 = <0x01 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc2 = <0x02 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+						vc3 = <0x03 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+
+						option {
+							votf = <0>;
+						};
+					};
+				};
+
+				power_seq {
+					use = <1>;
+					gpio_mclk = <&gpg1 3 1>;
+
+					scenario_normal_on {
+						sensor_scenario = <0>;
+						gpio_scenario = <0>;
+
+						10 {
+							pname = "rst_low";
+							pin = <1 0 0>;
+							gpio = <&gpp7 3 1>;
+						};
+
+						20 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 1 0>;
+							share = <1 1 1>;
+						};
+
+						25 {
+							pname = "VDDIO_WIDE_1P8";
+							pin = <5 1 0>;
+							share = <1 0 1>;
+						};
+
+						30 {
+							pname = "VDDA_TELE_2P8";
+							pin = <1 1 0>;
+							gpio = <&gpm2 1 1>;
+						};
+
+						40 {
+							pname = "VDDD_TELE_1P1";
+							pin = <5 1 0>;
+						};
+
+						50 {
+							pname = "VDDAF_TELE_2P8";
+							pin = <5 1 2000>;
+							actuator_i2c_delay = <10000>;
+							share = <1 3 1>;
+						};
+
+						55 {
+							pname = "VDDAF_WIDE_3P3";
+							pin = <5 1 1>;
+							share = <1 2 1>;
+						};
+
+						60 {
+							pname = "VDDOIS_TELE_2P8";
+							pin = <5 1 0>;
+							share = <1 5 1>;
+						};
+
+						65 {
+							pname = "VDDOIS_WIDE_3P3";
+							pin = <5 1 100>;
+							share = <1 4 1>;
+						};
+
+						70 {
+							pname = "on_i2c";
+							pin = <6 1 10>;
+						};
+
+						80 {
+							pname = "pin";
+							pin = <4 2 0>;
+						};
+
+						90 {
+							pname = "MCLK";
+							pin = <7 1 0>;
+						};
+
+						100 {
+							pname = "rst_high";
+							pin = <1 1 200>;
+							gpio = <&gpp7 3 1>;
+						};
+					};
+
+					scenario_normal_off {
+						sensor_scenario = <0>;
+						gpio_scenario = <1>;
+
+						10 {
+							pname = "rst_low";
+							pin = <1 0 1000>;
+							gpio = <&gpp7 3 1>;
+						};
+
+						20 {
+							pname = "MCLK";
+							pin = <7 0 500>;
+						};
+
+						30 {
+							pname = "pin";
+							pin = <4 0 0>;
+						};
+
+						40 {
+							pname = "pin";
+							pin = <4 1 0>;
+						};
+
+						50 {
+							pname = "pin";
+							pin = <4 0 0>;
+						};
+
+						60 {
+							pname = "off_i2c";
+							pin = <6 0 0>;
+						};
+
+						70 {
+							pname = "VDDOIS_TELE_2P8";
+							pin = <5 0 0>;
+							share = <2 5 0>;
+						};
+
+						75 {
+							pname = "VDDOIS_WIDE_3P3";
+							pin = <5 0 100>;
+							share = <2 4 0>;
+						};
+
+						80 {
+							pname = "VDDAF_TELE_2P8";
+							pin = <5 0 0>;
+							share = <2 3 0>;
+						};
+
+						85 {
+							pname = "VDDAF_WIDE_3P3";
+							pin = <5 0 1000>;
+							share = <2 2 0>;
+						};
+
+						90 {
+							pname = "VDDD_TELE_1P1";
+							pin = <5 0 0>;
+						};
+
+						100 {
+							pname = "VDDA_TELE_2P8";
+							pin = <1 0 0>;
+							gpio = <&gpm2 1 1>;
+						};
+
+						110 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 0 0>;
+							share = <2 1 0>;
+						};
+
+						115 {
+							pname = "VDDIO_WIDE_1P8";
+							pin = <5 0 10>;
+							share = <2 0 0>;
+						};
+					};
+
+					scenario_vision_on {
+						sensor_scenario = <1>;
+						gpio_scenario = <0>;
+
+						10 {
+							pname = "rst_low";
+							pin = <1 0 0>;
+							gpio = <&gpp7 3 1>;
+						};
+
+						20 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 1 0>;
+							share = <1 1 1>;
+						};
+
+						25 {
+							pname = "VDDIO_WIDE_1P8";
+							pin = <5 1 0>;
+							share = <1 0 1>;
+						};
+
+						30 {
+							pname = "VDDA_TELE_2P8";
+							pin = <1 1 0>;
+							gpio = <&gpm2 1 1>;
+						};
+
+						40 {
+							pname = "VDDD_TELE_1P1";
+							pin = <5 1 0>;
+						};
+
+						50 {
+							pname = "VDDAF_TELE_2P8";
+							pin = <5 1 2000>;
+							actuator_i2c_delay = <10000>;
+							share = <1 3 1>;
+						};
+
+						55 {
+							pname = "VDDAF_WIDE_3P3";
+							pin = <5 1 1>;
+							share = <1 2 1>;
+						};
+
+						60 {
+							pname = "VDDOIS_TELE_2P8";
+							pin = <5 1 0>;
+							share = <1 5 1>;
+						};
+
+						65 {
+							pname = "VDDOIS_WIDE_3P3";
+							pin = <5 1 100>;
+							share = <1 4 1>;
+						};
+
+						70 {
+							pname = "on_i2c";
+							pin = <6 1 10>;
+						};
+
+						80 {
+							pname = "pin";
+							pin = <4 2 0>;
+						};
+
+						90 {
+							pname = "MCLK";
+							pin = <7 1 0>;
+						};
+
+						100 {
+							pname = "rst_high";
+							pin = <1 1 200>;
+							gpio = <&gpp7 3 1>;
+						};
+					};
+
+					scenario_vision_off {
+						sensor_scenario = <1>;
+						gpio_scenario = <1>;
+
+						10 {
+							pname = "rst_low";
+							pin = <1 0 1000>;
+							gpio = <&gpp7 3 1>;
+						};
+
+						20 {
+							pname = "MCLK";
+							pin = <7 0 500>;
+						};
+
+						30 {
+							pname = "pin";
+							pin = <4 0 0>;
+						};
+
+						40 {
+							pname = "pin";
+							pin = <4 1 0>;
+						};
+
+						50 {
+							pname = "pin";
+							pin = <4 0 0>;
+						};
+
+						60 {
+							pname = "off_i2c";
+							pin = <6 0 0>;
+						};
+
+						70 {
+							pname = "VDDOIS_TELE_2P8";
+							pin = <5 0 0>;
+							share = <2 5 0>;
+						};
+
+						75 {
+							pname = "VDDOIS_WIDE_3P3";
+							pin = <5 0 100>;
+							share = <2 4 0>;
+						};
+
+						80 {
+							pname = "VDDAF_TELE_2P8";
+							pin = <5 0 0>;
+							share = <2 3 0>;
+						};
+
+						85 {
+							pname = "VDDAF_WIDE_3P3";
+							pin = <5 0 1000>;
+							share = <2 2 0>;
+						};
+
+						90 {
+							pname = "VDDD_TELE_1P1";
+							pin = <5 0 0>;
+						};
+
+						100 {
+							pname = "VDDA_TELE_2P8";
+							pin = <1 0 0>;
+							gpio = <&gpm2 1 1>;
+						};
+
+						110 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 0 0>;
+							share = <2 1 0>;
+						};
+
+						115 {
+							pname = "VDDIO_WIDE_1P8";
+							pin = <5 0 10>;
+							share = <2 0 0>;
+						};
+					};
+
+					scenario_ois_factory_on {
+						sensor_scenario = <3>;
+						gpio_scenario = <0>;
+
+						10 {
+							pname = "on_i2c";
+							pin = <6 1 10>;
+						};
+					};
+
+					scenario_ois_factory_off {
+						sensor_scenario = <3>;
+						gpio_scenario = <1>;
+
+						10 {
+							pname = "off_i2c";
+							pin = <6 0 100>;
+						};
+					};
+
+					scenario_read_rom_on {
+						sensor_scenario = <4>;
+						gpio_scenario = <0>;
+
+						5 {
+							pname = "delay";
+							pin = <0 0 20000>;
+						};
+
+						10 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 1 5000>;
+							share = <1 1 1>;
+						};
+
+						20 {
+							pname = "on_i2c";
+							pin = <6 1 10>;
+						};
+					};
+
+					scenario_read_rom_off {
+						sensor_scenario = <4>;
+						gpio_scenario = <1>;
+
+						10 {
+							pname = "off_i2c";
+							pin = <6 0 10>;
+						};
+
+						20 {
+							pname = "VDDIO_COMMON_1P8";
+							pin = <5 0 40000>;
+							share = <2 1 0>;
+						};
+					};
+				};
+			};
+		};
+	};
+};

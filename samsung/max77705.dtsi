@@ -26,7 +26,11 @@
 		pinctrl-0 = <&if_pmic_irq>;
 		max77705,irq-gpio = <&gpa0>, <0 1>;
 		max77705,wakeup;
+#if defined(R11S_HW_REV)
+		max77705,fw_product_id = <0x0f>;
+#else
 		max77705,fw_product_id = <0x08>;
+#endif
 #if (defined(R0S_HW_REV) && (R0S_HW_REV == 24 || R0S_HW_REV == 25)) || (defined(G0S_HW_REV) && (G0S_HW_REV == 24 || G0S_HW_REV == 25))
 		max77705,extra_fw_enable = <1>;
 #else
@@ -34,7 +38,10 @@
 #endif
 		max77705,support-audio;
 		max77705,bc1p2_retry_count = <2>;
-#if defined(R0S_HW_REV)
+#if defined(R11S_HW_REV)
+		max77705,siso_ovp = <1>;
+		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 51 21 dc c0];
+#elif defined(R0S_HW_REV)
 		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 2b 21 dc c0];
 #elif defined(G0S_HW_REV)
 		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 51 21 dc c0];

@@ -28,6 +28,7 @@
 		};
 	};
 
+#if !defined(R11S_HW_REV)
 	sec_abc_detect_conn {
 		compatible = "samsung,sec_abc_detect_conn";
 		status = "okay";
@@ -37,8 +38,10 @@
 		pinctrl-0 = <&sub_detect_conn_setting>;
 		pinctrl-names = "default";
 	};
+#endif
 };
 
+#if !defined(R11S_HW_REV)
 &pinctrl_0 {
 	sub_detect_conn_setting: sub-detect-conn-setting {
 		samsung,pins = "gpa0-5";
@@ -47,3 +50,4 @@
 		samsung,pin-drv = <0>;
 	};
 };
+#endif

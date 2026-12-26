@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			shub {
+				pinctrl-names = "default";
+				sensor-vdd-regulator = "VDD_SENSOR_1P8";
+				compatible = "shub";
+#if R11S_HW_REV < 2
+				acc-lsm6dsvtr-position = <3>;
+				mag-ak09918c-position = <6>;
+				mag-ak09918c-array = [00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00];
+#elif R11S_HW_REV < 5
+				acc-lsm6dsvtr-position = <5>;
+				mag-ak09918c-position = <2>;
+				mag-ak09918c-array = [57 56 15 0d ee 00 fe 82 d2 35 ef dc 4e 1c fd e8 fb c8 96 dc be fe 58 26 0e 4d 7a];
+#else
+				acc-lsm6dsvtr-position = <5>;
+				mag-ak09918c-position = <2>;
+				mag-ak09918c-array = [ca 54 37 f3 5e 86 fd e7 d1 35 60 d1 38 e4 fc d7 fe 35 53 95 c0 fb ef 78 0f e7 b7];
+#endif
+				light-position = <26 35 3 3 3 0>;
+				fcd-axis = <0>;
+				fcd-threshold = <0xfffffd44>;
+				brightness-array-len = <11>;
+				brightness-array = <19 48 54 58 63 67 70 73 75 77 100>;
+#if R11S_HW_REV >= 5
+				mag-ak09918c-cover-array = [0e 53 88 f3 d4 04 fd e7 d1 38 60 df 17 e4 fe d7 fe aa 20 b9 c0 fc c8 ac 0f e7 1b];
+#endif
+			};
+		};
+	};
+};

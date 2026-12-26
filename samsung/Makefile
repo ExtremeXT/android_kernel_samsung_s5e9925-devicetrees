@@ -2,3 +2,4 @@
 subdir-y += b0s
 subdir-y += g0s
 subdir-y += r0s
+subdir-y += r11s

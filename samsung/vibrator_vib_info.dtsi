@@ -8,8 +8,14 @@
 	vib_info: vibrator_info {
 		status = "okay";
 		compatible = "samsung,vib-info";
+#if defined(R11S_HW_REV)
+		functions = "INTENSITY", "HAPTIC_ENGINE", "INDEX_HAPTIC_PATTERN", "COMMON_INPUTFF_INTERFACE", "PRIMITIVE_EFFECT_COMPOSE";
+		samsung,intensities = <0 2000 4000 6000 8000 10000>;
+		samsung,haptic_intensities;
+#else
 		functions = "INTENSITY", "HAPTIC_ENGINE", "INDEX_HAPTIC_PATTERN", "CAPABILITY_EXTERNAL_CONTROL", "PRIMITIVE_EFFECT_COMPOSE";
 		samsung,intensities = <0 2500 4400 6300 8200 10000>;
 		samsung,haptic_intensities = <0 3000 4000 6000 8000 10000>;
+#endif
 	};
 };

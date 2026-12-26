@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&acpm_mfd_bus2 {
+	status = "okay";
+	#address-cells = <0x01>;
+	#size-cells = <0>;
+
+	s2mpm07_mfd: s2mpm07mfd@3f {
+		compatible = "samsung,s2mpm07mfd";
+		acpm-ipc-channel = <2>;
+		s2mpm07,wakeup = "enabled";
+		reg = <0x3f>;
+
+		s2mpm07_gpio: s2mpm07-gpio {
+			gpio-controller;
+			#gpio-cells = <2>;
+			samsung,npins = <8>;
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <&initial07>;
+
+			initial07: initial-state {
+
+				intposer_det_1: intposer_det_1 {
+					pins = "gpio_r1";
+					pmic-gpio,input-enable;
+					pmic-gpio,pull-up;
+				};
+
+				intposer_det_2: intposer_det_2 {
+					pins = "gpio_r2";
+					pmic-gpio,input-enable;
+					pmic-gpio,pull-up;
+				};
+
+				intposer_det_3: intposer_det_3 {
+					pins = "gpio_r3";
+					pmic-gpio,input-enable;
+					pmic-gpio,pull-up;
+				};
+
+				intposer_det_4: intposer_det_4 {
+					pins = "gpio_r4";
+					pmic-gpio,input-enable;
+					pmic-gpio,pull-up;
+				};
+			};
+		};
+
+		regulators {
+
+			r_b1_reg: BUCK1 {
+				regulator-name = "buck1r";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			r_l9_reg: LDO9 {
+				regulator-name = "VDDPHY_WIDE_0P925";
+				regulator-min-microvolt = <925000>;
+				regulator-max-microvolt = <925000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			r_l18_reg: LDO18 {
+				regulator-name = "VDDAF_WIDE_3P3";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+		};
+	};
+};

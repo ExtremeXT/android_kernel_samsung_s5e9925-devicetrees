@@ -35,7 +35,11 @@
 		pinctrl-1 = <&als_rear_int_suspend>;
 		pinctrl-2 = <&als_rear_int_active>;
 		als_rear,irq-gpio = <&gpa2>, <7 0>;
+#if defined(R11S_HW_REV)
+		vdd_1p8-supply = <&l21_reg>;
+#else
 		vdd_1p8-supply = <&l25_reg>;
+#endif
 		vbus_1p8-supply = <&l23_reg>;
 	};
 };

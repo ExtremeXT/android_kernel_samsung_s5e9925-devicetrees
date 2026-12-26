@@ -40,7 +40,11 @@
 
 			repeater_tune2 {
 				tune_name = "usb2_hs_rx_pre_emphasus_p1";
+#if defined(R11S_HW_REV)
+				tune_value = [71 3b];
+#else
 				tune_value = [71 3e];
+#endif
 			};
 
 			repeater_tune3 {

@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+#include "../sec_smd.dtsi"
+#include "../max77705_charger.dtsi"
+#include "../battery_r11s.dtsi"
+#include "../vibrator_vib_info.dtsi"
+#include "../abc_detect_conn_r11s.dtsi"
+#include "../input_booster_s5e9925.dtsi"
+#include "../sec_vib_inputff.dtsi"
+#include "../kq_mesh.dtsi"
+
+#include "../s5e9925_samsung_debug.dtsi"
+#include "../display_s6e3fc5_r11s.dtsi"
+#include "../abc_common.dtsi"
+#include "../sb_mfc.dtsi"
+#include "../hall_ic.dtsi"
+#include "../pmic_S2MPS25_r11s.dtsi"
+#include "../pca9482_charger.dtsi"
+#include "../vibrator_aw8622x.dtsi"
+#include "../repeater_tusb2e11.dtsi"
+#include "../pmic_S2MPM07_r11s.dtsi"
+#include "../pmic_S2MPS26_r11s.dtsi"
+#include "../max77705.dtsi"
+#include "../sensorhub_r11s_model.dtsi"
+#if R11S_HW_REV >= 2
+#include "../sensors_stk3391x.dtsi"
+#endif
+#include "../display_s6e3fc5_r11s_pinctrl.dtsi"
+#include "../fingerprint_el7xx.dtsi"
+#if R11S_HW_REV >= 2
+#include "../input_stm_i2c_r11s.dtsi"
+#endif
+#include "../muic.dtsi"
+#include "../input_syt_r11s.dtsi"
+#if R11S_HW_REV < 2
+#include "../sensors_tsl2510.dtsi"
+#endif
+#include "../nfc_sec_s3nrn82.dtsi"
+#include "../battery_r11s_fuelgauge.dtsi"
+#include "../sec_direct_charger.dtsi"
+#include "../p9320_charger_r11s.dtsi"
+#include "../s2miw04_charger_r11s.dtsi"
+#include "../battery_r11s_info.dtsi"
+#include "../sensorhub_r11s.dtsi"
+
+#include <dt-bindings/interrupt-controller/s5e9925.h>
+#include <dt-bindings/clock/s5e9925.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pci/pci.h>
+#include "../s5e9925_common.dtsi"
+#include "../s5e9925-universal9925-cp-s5133ap-sipc.dtsi"
+#include "../s5e9925-universal9925-dit.dtsi"
+#include "../exynos_gpio_config_macros.dtsi"
+#include "../s5e9925-sec_dp.dtsi"
+#include "../s5e9925-dsim_pll_timing.dtsi"
+#include "s5e9925-r11s_sound.dtsi"
+#include "../s5e9925-argos.dtsi"
+#include "../s5e9925_wakeup_cpu_allocator.dtsi"
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <1>;
+			model = "Samsung R11S board based on S5E9925";
+		};
+	};
+};
+
+#include "../s5e9925_board_nodes.dtsi"
+#include "../s5e9925_board_io.dtsi"
+#include "../s5e9925_usb.dtsi"
+#include "../s5e9925_dsim_usi.dtsi"
+#include "../s5e9925_aud_pinctrl.dtsi"
+
+&gpa2 {
+	interrupts = <GIC_SPI EXT_INTA2_OUT0 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT1 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT2 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT3 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI 937 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT5 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT6 IRQ_TYPE_LEVEL_HIGH 0>,
+		     <GIC_SPI EXT_INTA2_OUT7 IRQ_TYPE_LEVEL_HIGH 0>;
+};

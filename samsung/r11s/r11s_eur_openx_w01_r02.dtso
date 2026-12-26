@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/dts-v1/;
+/plugin/;
+
+#define R11S_HW_REV 2
+
+/ {
+	compatible = "SAMSUNG,EXYNOS9925", "SAMSUNG,R11S_EUR_OPENX";
+	board_id = <1>;
+	board_rev = <0>;
+	edtbo-rev = <0>;
+	dtbo-hw_rev = <2>;
+	dtbo-hw_rev_end = <2>;
+};
+
+#include "s5e9925.r11s_eur_openx.dtsi"

@@ -80,14 +80,17 @@
 };
 #endif
 
+#if !defined(R11S_HW_REV)
 &hsi2c27_bus {
 	samsung,pin-pud = <3>;
 };
+#endif
 
 #if defined(R0S_HW_REV)
 #include "s5e9925_aud_pinctrl.dtsi"
 #endif
 
+#if !defined(R11S_HW_REV)
 /* I2C_CMGP01 */
 &hsi2c_27 {
 	#address-cells = <1>;
@@ -113,6 +116,7 @@
 		sec,project_name = "pamir";
 	};
 };
+#endif
 
 &hsi2c_4 {
 	#address-cells = <1>;

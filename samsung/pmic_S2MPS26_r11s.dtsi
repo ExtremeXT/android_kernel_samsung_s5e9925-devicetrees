@@ -1,0 +1,299 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&acpm_mfd_bus1 {
+	status = "okay";
+	#address-cells = <0x01>;
+	#size-cells = <0>;
+
+	s2mps26_mfd: s2mps26mfd@2f {
+		compatible = "samsung,s2mps26mfd";
+		acpm-ipc-channel = <2>;
+		acpm-speedy-channel = <1>;
+		s2mps26,wakeup = "enabled";
+		reg = <0x2f>;
+		wtsr_en = <1>;
+		adc_mode = <1>;
+
+		s2mps26_gpio: s2mps26-gpio {
+			gpio-controller;
+			#gpio-cells = <2>;
+			samsung,npins = <26>;
+			status = "okay";
+
+			nfc_en: nfc_en {
+				pins = "gpio_s10";
+				pmic-gpio,output-low;
+				pmic-gpio,pull-disable;
+				pmic-gpio,drive-strength = <2>;
+				samsung,pin-con-pdn = <3>;
+				samsung,pin-pud-pdn = <0>;
+			};
+
+			nfc_en_nc: nfc_en_nc {
+				pins = "gpio_s10";
+				pmic-gpio,input-enable;
+				pmic-gpio,pull-down;
+				pmic-gpio,drive-strength = <2>;
+			};
+
+			ovp_pwr_flagb_default: ovp_pwr_flagb_default {
+				pins = "gpio_s14";
+				PIN_PM_FUNC_INPUT_WAKEUP;
+				pmic-gpio,pull-disable;
+				pmic-gpio,drive-strength = <0>;
+			};
+
+			wpc_en_default: wpc_en_default {
+				pins = "gpio_s12";
+				pmic-gpio,output-low;
+				pmic-gpio,pull-disable;
+			};
+
+			lsi_en_default: lsi_en_default {
+				pins = "gpio_s12";
+				pmic-gpio,output-low;
+				pmic-gpio,pull-disable;
+			};
+
+			pinctrl_auxoe: pinctrl-auxoe {
+
+				aux_oe: aux-oe {
+					pins = "gpio_s0";
+					pmic-gpio,pull-disable;
+					pmic-gpio,output-high;
+				};
+			};
+
+			pinctrl_sbusel: pinctrl-subsel {
+
+				sbu_sel: sbu-sel {
+					pins = "gpio_s1";
+					pmic-gpio,pull-disable;
+					pmic-gpio,output-low;
+				};
+			};
+
+			pinctrl_bten: pinctrl-bten {
+
+				bt_en: bt-en {
+					pins = "gpio_s17";
+					pmic-gpio,pull-disable;
+					pmic-gpio,output-low;
+				};
+			};
+
+			pinctrl_wlan: pinctrl-wlan {
+
+				cnss_wlan_en_active: cnss_wlan_en_active {
+					pins = "gpio_s18";
+					pmic-gpio,pull-up;
+					pmic-gpio,output-high;
+				};
+
+				cnss_wlan_en_sleep: cnss_wlan_en_sleep {
+					pins = "gpio_s18";
+					pmic-gpio,pull-down;
+					pmic-gpio,output-low;
+				};
+			};
+		};
+
+		regulators {
+
+			s_b1_reg: BUCK1 {
+				regulator-name = "vdd_mif";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b2_reg: BUCK2 {
+				regulator-name = "vdd_sram";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b3_reg: BUCK3 {
+				regulator-name = "vdd_cam_ph1";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b4_reg: BUCK4 {
+				regulator-name = "vdd_cam_ph2";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b5_reg: BUCK5 {
+				regulator-name = "vdd_npu_ph1";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b6_reg: BUCK6 {
+				regulator-name = "vdd_npu_ph2";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b7_reg: BUCK7 {
+				regulator-name = "vdd_npu_ph3";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_b_sr1_reg: BUCK_SR1 {
+				regulator-name = "vdd_lldo";
+				regulator-min-microvolt = <600000>;
+				regulator-max-microvolt = <1350000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			s_bb_reg: BUCKB {
+				regulator-name = "vdd_hldo";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3600000>;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			s_l1_reg: LDO1 {
+				regulator-name = "vdd_ldo1s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l3_reg: LDO3 {
+				regulator-name = "vdd_ldo3s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l4_reg: LDO4 {
+				regulator-name = "VDDD_FRONT_1P05";
+				regulator-min-microvolt = <1050000>;
+				regulator-max-microvolt = <1050000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l6_reg: LDO6 {
+				regulator-name = "vdd_ldo6s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			s_l7_reg: LDO7 {
+				regulator-name = "AVDD_CSI_0P85";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l8_reg: LDO8 {
+				regulator-name = "vdd_ldo8s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l9_reg: LDO9 {
+				regulator-name = "vdd_ldo9s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l14_reg: LDO14 {
+				regulator-name = "VDDOIS_2.8V_SUB";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3000000>;
+				regulator-ramp-delay = <12000>;
+				regulator-boot-on;
+			};
+
+			s_l15_reg: LDO15 {
+				regulator-name = "VDDAF_TELE_2P8";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l16_reg: LDO16 {
+				regulator-name = "vdd33_usb";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <3375000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l17_reg: LDO17 {
+				regulator-name = "vdd_ldo17s";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3000000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l18_reg: LDO18 {
+				regulator-name = "vdd_ldo18s";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <3375000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l19_reg: LDO19 {
+				regulator-name = "VDD_BTP_3P3";
+				regulator-min-microvolt = <3100000>;
+				regulator-max-microvolt = <3100000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+		};
+	};
+};

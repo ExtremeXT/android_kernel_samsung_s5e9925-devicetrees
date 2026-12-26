@@ -19,6 +19,11 @@
 	};
 };
 
+#if defined(R11S_HW_REV)
+&drmdecon0 {
+	partial-update = <0>;
+};
+#endif
 
 &usi_5 {
 	usi_v2_mode = "i2c";

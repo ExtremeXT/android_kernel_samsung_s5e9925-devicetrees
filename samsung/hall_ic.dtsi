@@ -9,17 +9,23 @@
 		status = "okay";
 		compatible = "hall_ic";
 		pinctrl-names = "default";
+#if defined(R11S_HW_REV)
+		pinctrl-0 = <&hall_irq>;
+#else
 		pinctrl-0 = <&hall_irq>, <&certify_hall_irq>;
+#endif
 
 		hall: hall {
 			event = <21>;
 			gpios = <&gpa1>, <3 1>;
 		};
 
+#if !defined(R11S_HW_REV)
 		certify_hall: certify_hall {
 			event = <27>;
 			gpios = <&gpa1>, <1 1>;
 		};
+#endif
 	};
 };
 
@@ -27,11 +33,16 @@
 	hall_irq: hall_irq {
 		samsung,pins = "gpa1-3";
 		samsung,pin-function = <15>;
+#if defined(R11S_HW_REV)
+		samsung,pin-pud = <0>;
+#else
 		samsung,pin-pud = <3>;
+#endif
 		samsung,pin-drv = <0>;
 	};
 };
 
+#if !defined(R11S_HW_REV)
 &pinctrl_0 {
 	certify_hall_irq: certify_hall_irq {
 		samsung,pins = "gpa1-1";
@@ -40,3 +51,4 @@
 		samsung,pin-drv = <0>;
 	};
 };
+#endif

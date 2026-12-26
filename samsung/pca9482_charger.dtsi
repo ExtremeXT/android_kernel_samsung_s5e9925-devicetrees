@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&hsi2c_24 {
+	status = "okay";
+
+	pca9482_charger: pca9482@5D {
+		compatible = "nxp,pca9482";
+		reg = <0x5d>;
+		pca9482,input-current-limit = <3000000>;
+		pca9482,charging-current = <6000000>;
+		pca9482,float-voltage = <4400000>;
+		pca9482,input-itopoff = <400000>;
+		pca9482,sense-resistance = <2>;
+		pca9482,sense-config = <0>;
+		pca9482,switching-frequency = <1000>;
+		pca9482,switching-frequency-byp = <500>;
+		pca9482,switching-frequency-low = <1000>;
+		pca9482,switching-frequency-fpdo = <500>;
+		pca9482,ntc0-threshold = <1110000>;
+		pca9482,ntc1-threshold = <495000>;
+		pca9482,ntc-en = <0>;
+		pca9482,chg-mode = <1>;
+		pca9482,cv-polling = <2000>;
+		pca9482,step1-cv = <4200000>;
+		pca9482,iin-low-frequency = <1700000>;
+		pca9482,fg-vfloat = <1>;
+		pca9482,battery-connection = <1>;
+		pca9482,ta-volt-offset = <0x493e0>;
+		pca9482,fpdo_dc_input-itopoff = <1700000>;
+		pca9482,fpdo_dc_vnow-topoff = <4175000>;
+		pca9482,ta-min-vol = <9000000>;
+	};
+};

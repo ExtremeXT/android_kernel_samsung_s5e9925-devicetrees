@@ -58,10 +58,10 @@
 			};
 
 			s6e3hae: s6e3hae_ddi {
-				id = <0x001083>;
+				id = <4227>;
 				mode = <2>;
 				resolution = <1080 2316>;
-				size = <70 155>;
+				size = <73 157>;
 				timing,refresh = <60>;
 				timing,h-porch = <2 2 2>;
 				timing,v-porch = <15 8 1>;

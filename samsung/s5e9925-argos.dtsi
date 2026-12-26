@@ -10,8 +10,6 @@
  */
 
 / {
-	compatible = "samsung,s5e9925";
-
 	fragment@common {
 		target-path = "/";
 		__overlay__ {
@@ -57,6 +55,7 @@
 						level_0 {
 							threshold = <300>;
 							mid_min = <1920000>;
+							lit_min = <1536000>;
 							mif = <1352000>;
 							int = <533000>;
 							task_affinity = "enable";
@@ -73,6 +72,7 @@
 						level_0 {
 							threshold = <300>;
 							mid_min = <1920000>;
+							lit_min = <1536000>;
 							mif = <1352000>;
 							int = <533000>;
 							task_affinity = "enable";

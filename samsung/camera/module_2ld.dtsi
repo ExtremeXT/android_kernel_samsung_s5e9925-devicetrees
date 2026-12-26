@@ -226,7 +226,7 @@
 
 				power_seq {
 					use = <1>;
-					gpio_mclk = <&gpg1 2 0x1>;
+					gpio_mclk = <&gpg1 2 1>;
 					scenario_normal_on {
 						sensor_scenario = <SENSOR_SCENARIO_NORMAL>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
@@ -234,7 +234,7 @@
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
 						5 { pname = "S2MPB02_BUCK2"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN0 1>; };
-						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 0x1>; };
+						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 1>; };
 						20 { pname = "VDDIO_1.8V_CAM"; pin = <PIN_REGULATOR 1 300>; share = <SRT_ACQUIRE SHARED_PIN2 1>; };
 						25 { pname = "VDDIO_1.8V_SUB"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN1 1>; };
 						30 { pname = "VDDA_2.95V_CAM"; pin = <PIN_REGULATOR 1 0>; };
@@ -249,7 +249,7 @@
 						90 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
 						100 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						110 { pname = "MCLK"; pin = <PIN_MCLK 1 1500>; };
-						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 3000>; gpio = <&gpc0 0 0x1>; };
+						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 3000>; gpio = <&gpc0 0 1>; };
 					};
 
 					scenario_vision_on {
@@ -259,7 +259,7 @@
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
 						5 { pname = "S2MPB02_BUCK2"; pin = <PIN_REGULATOR 1 0>; };
-						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 0x1>; };
+						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 1>; };
 						20 { pname = "VDDIO_1.8V_CAM"; pin = <PIN_REGULATOR 1 300>; };
 						25 { pname = "VDDIO_1.8V_SUB"; pin = <PIN_REGULATOR 1 0>; };
 						30 { pname = "VDDA_2.95V_CAM"; pin = <PIN_REGULATOR 1 0>; };
@@ -274,7 +274,7 @@
 						90 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
 						100 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						110 { pname = "MCLK"; pin = <PIN_MCLK 1 1500>; };
-						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 3000>; gpio = <&gpc0 0 0x1>; };
+						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 3000>; gpio = <&gpc0 0 1>; };
 					};
 
 					scenario_normal_off {
@@ -283,7 +283,7 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						10 { pname = "VDDAF_2.8V_CAM"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN4 0>; };
 						15 { pname = "VDDAF_2.8V_SUB"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN5 0>; };
 						20 { pname = "VDDPHY_1.05V_CAM"; pin = <PIN_REGULATOR 0 0>; };
@@ -311,7 +311,7 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						10 { pname = "VDDAF_2.8V_CAM"; pin = <PIN_REGULATOR 0 10>; };
 						15 { pname = "VDDAF_2.8V_SUB"; pin = <PIN_REGULATOR 0 10>; };
 						20 { pname = "VDDPHY_1.05V_CAM"; pin = <PIN_REGULATOR 0 0>; };
@@ -336,7 +336,7 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						10 { pname = "(retention) sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						10 { pname = "(retention) sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						20 { pname = "MCLK"; pin = <PIN_MCLK 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };

@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	max77705_fuelgauge: max77705-fuelgauge {
+		status = "okay";
+		fuelgauge,fuel_alert_soc = <1>;
+		fuelgauge,jig_gpio = <&gpa3>, <6 0>;
+		fuelgauge,jig_low_active;
+		fuelgauge,capacity_max = <1000>;
+		fuelgauge,capacity_max_margin = <300>;
+		fuelgauge,capacity_min = <0>;
+		fuelgauge,capacity_calculation_type = <92>;
+		fuelgauge,repeated_fuelalert;
+		fuelgauge,using_temp_compensation;
+		fuelgauge,low_temp_limit = <100>;
+		fuelgauge,vempty_recover_time = <180>;
+		fuelgauge,using_hw_vempty;
+		fuelgauge,sw_v_empty_voltage = <3200>;
+		fuelgauge,sw_v_empty_voltage_cisd = <3100>;
+		fuelgauge,sw_v_empty_recover_voltage = <3480>;
+		fuelgauge,fg_resistor = <5>;
+		fuelgauge,bat_id_gpio = <&s2mps26_gpio>, <9 0>, <&s2mps26_gpio>, <2 0>;
+		fuelgauge,lost_soc_trig_soc = <1000>;
+		fuelgauge,lost_soc_trig_d_soc = <20>;
+		fuelgauge,lost_soc_trig_scale = <2>;
+		fuelgauge,lost_soc_guarantee_soc = <30>;
+		fuelgauge,lost_soc_min_vol = <3200>;
+
+		battery_params {
+			battery0,v_empty = <42978>;
+			battery0,v_empty_origin = <32084>;
+#if defined(R0S_HW_REV)
+			battery0,capacity = <1348>;
+			battery0,fg_reset_wa_data = <1348 12800 337 43 5407>;
+#elif defined(G0S_HW_REV)
+			battery0,capacity = <1650>;
+			battery0,fg_reset_wa_data = <1650 12800 412 37 4895>;
+#else
+			battery0,capacity = <1816>;
+			battery0,fg_reset_wa_data = <1816 12800 454 44 5407>;
+#endif
+			battery1,v_empty = <42978>;
+			battery1,v_empty_origin = <32084>;
+			battery1,capacity = <4095>;
+			battery1,fg_reset_wa_data = <4095 12800 1019 58 9524>;
+			battery3,v_empty = <42978>;
+			battery3,v_empty_origin = <32084>;
+#if defined(R0S_HW_REV)
+			battery3,capacity = <1348>;
+			battery3,fg_reset_wa_data = <1348 12800 337 43 5407>;
+			battery3,data_ver = <19>;
+			battery3,selected_reg = <2 32640 18 19200 30 688 33 25088 34 8704 42 572 44 58337 45 10510 46 1024 47 1 50 3456 51 65535 55 1504 66 2816 180 32640 184 0 185 107 186 2316>;
+#elif defined(G0S_HW_REV)
+			battery3,capacity = <1650>;
+			battery3,fg_reset_wa_data = <1650 12800 412 37 4895>;
+			battery3,data_ver = <21>;
+			battery3,selected_reg = <2 32640 18 15360 30 838 33 25088 34 7296 42 572 44 58337 45 10510 46 1024 47 1 50 3328 51 65535 55 1504 66 2816 180 32640 184 0 185 107 186 2316>;
+#else
+			battery3,capacity = <1816>;
+			battery3,fg_reset_wa_data = <1816 12800 454 44 5407>;
+			battery3,data_ver = <19>;
+			battery3,selected_reg = <2 32640 18 13312 30 931 33 25088 34 6144 42 572 44 58337 45 10510 46 1024 47 1 50 2560 51 65535 55 1504 66 2304 180 32640 184 0 185 107 186 2316>;
+#endif
+			battery2,v_empty = <42978>;
+			battery2,v_empty_origin = <32084>;
+#if defined(R0S_HW_REV)
+			battery2,capacity = <1340>;
+			battery2,fg_reset_wa_data = <1340 12800 335 39 5400>;
+			battery2,data_ver = <20>;
+			battery2,selected_reg = <2 32640 18 10752 30 688 33 25088 34 5888 42 572 44 58337 45 10510 46 1024 47 1 50 3456 51 65535 55 1504 66 2688 180 32640 184 0 185 107 186 2316>;
+			battery0,data_ver = <19>;
+			battery0,selected_reg = <2 32640 18 19200 30 688 33 25088 34 8704 42 572 44 58337 45 10510 46 1024 47 1 50 3456 51 65535 55 1504 66 2816 180 32640 184 0 185 107 186 2316>;
+#elif defined(G0S_HW_REV)
+			battery2,capacity = <1627>;
+			battery2,fg_reset_wa_data = <1626 12800 406 35 3863>;
+			battery2,data_ver = <21>;
+			battery2,selected_reg = <2 32640 18 10752 30 838 33 25088 34 5504 42 572 44 58337 45 10510 46 1024 47 1 50 2816 51 65535 55 1504 66 2560 180 32640 184 0 185 107 186 2316>;
+			battery0,data_ver = <21>;
+			battery0,selected_reg = <2 32640 18 15360 30 838 33 25088 34 7296 42 572 44 58337 45 10510 46 1024 47 1 50 3328 51 65535 55 1504 66 2816 180 32640 184 0 185 107 186 2316>;
+#else
+			battery2,capacity = <1812>;
+			battery2,fg_reset_wa_data = <1812 12800 453 38 3863>;
+			battery2,data_ver = <19>;
+			battery2,selected_reg = <2 32640 18 10752 30 931 33 25088 34 5504 42 572 44 58337 45 10510 46 1024 47 1 50 2816 51 65535 55 1504 66 2560 180 32640 184 0 185 107 186 2316>;
+			battery0,data_ver = <19>;
+			battery0,selected_reg = <2 32640 18 13312 30 931 33 25088 34 6144 42 572 44 58337 45 10510 46 1024 47 1 50 2560 51 65535 55 1504 66 2304 180 32640 184 0 185 107 186 2316>;
+#endif
+		};
+	};
+};

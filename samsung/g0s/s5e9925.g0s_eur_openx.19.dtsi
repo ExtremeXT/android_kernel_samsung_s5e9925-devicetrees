@@ -38,7 +38,7 @@
 			};
 			wlan {
 				compatible = "samsung,brcm-wlan";
-				nvram-ES = <0x1>; /* NVRAM ES1.0 */			
+				nvram-ES = <1>; /* NVRAM ES1.0 */			
 			};/* end of WIFI */
 		}; /* end of __overlay__ */
 	}; /* end of fragment */

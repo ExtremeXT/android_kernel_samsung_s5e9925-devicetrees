@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_7 {
+	disp_rst_default: disp-rst-default {
+		samsung,pins = "gpc7-0";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&pinctrl_0 {
+	disp_det_default: disp_det_default {
+		samsung,pins = "gpa3-5";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+	};
+};
+
+&pinctrl_0 {
+	err_fg_default: err_fg_default {
+		samsung,pins = "gpa2-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+	};
+};
+
+#if !(defined(G0S_HW_REV) && G0S_HW_REV == 19)
+&pinctrl_0 {
+	conn_det_default: conn_det_default {
+		samsung,pins = "gpa1-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <0>;
+	};
+};
+#endif
+
+&pinctrl_5 {
+	disp_te_default: disp_te_default {
+		samsung,pins = "gpg2-0";
+		samsung,pin-funciton = <15>;
+		samsung,pin-pud = <1>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&pinctrl_7 {
+	poc_spi_sleep_state_np: poc_spi_sleep_state_np {
+		samsung,pins = "gpp11-3", "gpp11-0";
+		samsung,pin-functions = <0>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <0>;
+	};
+
+	poc_spi_sleep_state_pd: poc_spi_sleep_state_pd {
+		samsung,pins = "gpp11-1", "gpp11-2";
+		samsung,pin-functions = <0>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <1>;
+	};
+};

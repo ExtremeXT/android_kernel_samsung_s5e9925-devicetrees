@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	sec-direct-charger {
+		status = "okay";
+		compatible = "samsung,sec-direct-charger";
+		charger,battery_name = "battery";
+		charger,main_charger = "max77705-charger";
+#if (defined(R0S_HW_REV) && R0S_HW_REV >= 21) || (defined(G0S_HW_REV) && G0S_HW_REV >= 21)
+		charger,direct_charger = "pca9481-charger";
+		charger,dchg_min_current = <2000>;
+		charger,ta_alert_wa;
+#else
+		charger,direct_charger = "pca9468-charger";
+		charger,dchg_min_current = <2000>;
+		charger,ta_alert_wa;
+#endif
+	};
+
+	pass-through {
+		start_delay = <5000>;
+		init_delay = <5000>;
+		min_cap = <200>;
+		fixed_sc_cap = <900>;
+		max_icl = <3000>;
+		vfloat = <4400>;
+	};
+};

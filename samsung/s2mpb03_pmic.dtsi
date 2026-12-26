@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&i3c_5 {
+	#address-cells = <0x03>;
+	#size-cells = <0>;
+	status = "okay";
+
+	s2mpb03_pmic@56 {
+		compatible = "samsung,s2mpb03pmic";
+		reg = <0x56 0x00 0x10>;
+		s2mpb03,wakeup;
+
+		regulators {
+
+			__ldo1_reg: s2mpb03-ldo1 {
+				regulator-name = "VDDD_0.82V_SUB";
+				regulator-min-microvolt = <825000>;
+				regulator-max-microvolt = <825000>;
+			};
+
+			__ldo2_reg: s2mpb03-ldo2 {
+				regulator-name = "VDDD_0.82V_SUB2";
+				regulator-min-microvolt = <825000>;
+				regulator-max-microvolt = <825000>;
+			};
+
+			__ldo5_reg: s2mpb03-ldo5 {
+				regulator-name = "VDDA_2.8V_CAM";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+			};
+
+			__ldo6_reg: s2mpb03-ldo6 {
+				regulator-name = "VDDA_2.8V_VT";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+			};
+
+			__ldo7_reg: s2mpb03-ldo7 {
+				regulator-name = "VDDAF_3.3V_SUB";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+			};
+		};
+	};
+};

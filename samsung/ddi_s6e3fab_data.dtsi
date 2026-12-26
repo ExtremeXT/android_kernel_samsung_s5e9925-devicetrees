@@ -57,7 +57,7 @@
 			};
 
 			s6e3fab: s6e3fab_ddi {
-				id = <0x001082>;
+				id = <4226>;
 				mode = <2>;
 				resolution = <1080 2400>;
 				size = <70 155>;

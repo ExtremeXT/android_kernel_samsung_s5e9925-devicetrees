@@ -156,7 +156,7 @@
 						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 1988 280	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1988 280>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
-						option { votf = <0>; binnig = <1995>; };
+						option { votf = <0>; };
 					};
 					mode8 {
 						common = <1988 1120 120 0 7 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_NONE EX_NONE>;
@@ -164,7 +164,7 @@
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
-						option { votf = <0>; binnig = <1995>; };
+						option { votf = <0>; };
 					};
 					mode9 {
 						common = <1824 1368 30 0 8 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MOD3 EX_NONE>;
@@ -172,29 +172,45 @@
 						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 1824 342	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1824 342>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
-						option { votf = <0>; binnig = <1995>; };
+						option { votf = <0>; };
 					};
 					mode10 {
-						common = <1472 1104 30 0 9 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MOD3 EX_NONE>;
+						common = <1616 912 30 0 9 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MOD3 EX_NONE>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 1616 912	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1616 912>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 1616 228	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1616 228>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
+					mode11 {
+						common = <1472 1104 30 0 10 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MOD3 EX_NONE>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 1472 1104	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1472 1104>;
 						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 1472 276	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1472 276>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { votf = <0>; };
 					};
-					mode11 {
-						common = <912 684 120 0 10 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_NONE EX_NONE>;
+					mode12 {
+						common = <912 684 120 0 11 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_NONE EX_NONE>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 912 684	/* out */ HW_FORMAT_RAW10 VC_NOTHING 912 684>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
-						option { votf = <0>; binnig = <1995>; special_mode = <IS_SPECIAL_MODE_FASTAE>; };
+						option { votf = <0>; special_mode = <IS_SPECIAL_MODE_FASTAE>; };
+					};
+					mode13 {
+						common = <3648 2056 30 0 12 CSI_DATA_LANES_4 1721 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MOD3 EX_NONE>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 3648 2056	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3648 2056>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 3648 514	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 3648 514>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
 					};
 				};
 
 				power_seq {
 					use = <1>;
-					gpio_mclk = <&gpg1 0 0x1>;
+					gpio_mclk = <&gpg1 0 1>;
 					scenario_normal_on {
 						sensor_scenario = <SENSOR_SCENARIO_NORMAL>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
@@ -207,7 +223,7 @@
 						30 { pname = "VDDIO_1.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
 						40 { pname = "VDDD_1.05V_VT"; pin = <PIN_REGULATOR 1 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpg0 1 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpg0 1 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 11500>; };
 					};
@@ -222,7 +238,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 0>; };
 						70 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 0 0>; };
 						80 { pname = "VDDD_1.05V_VT"; pin = <PIN_REGULATOR 0 0>; };
@@ -243,7 +259,7 @@
 						30 { pname = "VDDIO_1.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
 						40 { pname = "VDDD_1.05V_VT"; pin = <PIN_REGULATOR 1 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpg0 1 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpg0 1 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 11500>; };
 					};
@@ -258,7 +274,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 0>; };
 						70 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 0 0>; };
 						80 { pname = "VDDD_1.05V_VT"; pin = <PIN_REGULATOR 0 0>; };

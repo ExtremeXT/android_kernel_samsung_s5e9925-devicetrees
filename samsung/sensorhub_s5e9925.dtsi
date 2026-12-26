@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_1 {
+	ap_shub_int: ap-shub-int {
+		samsung,pins = "gpm15-0";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <3>;
+	};
+};
+
+&contexthub_0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&ap_shub_int>;
+	ap-shub-int = <&gpm15>, <0 0>;
+	pressure-sw-offset = <0x2d>;
+};
+
+&contexthub_0 {
+	os-name = "sensorhub/shub_pamir_rainbow.bin";
+#if defined(R0S_HW_REV)
+	ssp-ap-type = <0>;
+	ssp-acc-position = <6>;
+	ssp-mag-position = <5>;
+	ssp-light-position = "45.1 8.0 2.4";
+	ssp-mag-array = [c0 55 c0 5c d3 f9 01 f9 d0 34 8d bf 9b 7e 02 98 01 8a 79 3c be ff 05 cd 0d 10 f0];
+#elif defined(G0S_HW_REV)
+	ssp-ap-type = <1>;
+	ssp-acc-position = <2>;
+	ssp-mag-position = <2>;
+	ssp-light-position = "42.6 8.0 2.4";
+	ssp-mag-array = [86 58 72 c7 10 1e ff af d4 36 40 fd ef 19 00 e7 ff 36 b0 79 c5 02 ce 5e 0f 87 9f];
+#else
+	ssp-ap-type = <2>;
+	ssp-acc-position = <3>;
+	ssp-mag-position = <7>;
+	ssp-light-position = "43.8 8.0 2.4";
+	ssp-mag-array = [11 59 72 0d 39 07 00 82 cc 35 ef 74 ef 1c 08 e8 01 40 10 73 bb 02 ee ec 0b 4d be];
+#endif
+	ssp-thermi-up = [0c b1 0c 92 0c 70 0c 3e 0c 01 0b b5 0b 59 0a ef 0a 75 09 eb 09 55 08 b3 08 09 07 5b 06 ab 06 02 05 5e 04 c5 04 32 03 b2 03 39 02 db 02 81];
+	ssp-thermi-sub = [0c b5 0c 99 0c 73 0c 44 0c 08 0b bc 0b 67 0a fa 0a 81 09 fa 09 65 08 c4 08 1e 07 71 06 c3 06 1a 05 76 04 db 04 4e 03 cb 03 55 02 eb 02 91];
+	fcd-axis = <0>;
+	fcd-threshold = <0xfffffe0c>;
+#if defined(R0S_HW_REV)
+	fcd-array = [c0 55 c0 5c d3 f9 01 f9 d0 34 8d bf 9b 7e 02 98 01 8a 79 3c be ff 05 cd 0d 10 f0];
+#elif defined(G0S_HW_REV)
+	fcd-array = [86 58 72 c7 10 1e ff af d4 36 40 fd ef 19 00 e7 ff 36 b0 79 c5 02 ce 5e 0f 87 9f];
+#else
+	fcd-array = [11 59 72 0d 39 07 00 82 cc 35 ef 74 ef 1c 08 e8 01 40 10 73 bb 02 ee ec 0b 4d be];
+#endif
+};
+
+#if defined(B0S_HW_REV)
+#if B0S_HW_REV == 26
+&contexthub_0 {
+	ssp-mag-array = [98 57 40 0d ee 8c 00 82 cc 35 ef 8a fa 1c 08 e8 01 6a 13 87 bc 04 da 13 0b 4d 5e];
+};
+#elif B0S_HW_REV == 27
+&contexthub_0 {
+	fcd-enable = <1>;
+	fcd-array = [06 58 1b f3 13 76 00 e7 cb 37 60 44 42 e4 09 d7 02 f9 0f 55 bd 04 61 b4 0a e7 83];
+	ssp-mag-array = [98 57 40 0d ee 8c 00 82 cc 35 ef 8a fa 1c 08 e8 01 6a 13 87 bc 04 da 13 0b 4d 5e];
+};
+#elif B0S_HW_REV >= 28
+&contexthub_0 {
+	fcd-enable = <1>;
+	fcd-array = [48 58 23 6f cd f1 00 8b d1 3a ba 51 57 b3 07 b3 04 3c 50 01 c4 0c 1f 25 0b 05 43];
+	ssp-mag-array = [7b 59 df f3 e5 f3 00 e7 d2 36 60 b6 d8 e4 05 d7 01 a8 8f 6d c3 0c cc 64 0c e7 3d];
+};
+#endif
+#elif defined(R0S_HW_REV)
+#if R0S_HW_REV == 26
+&contexthub_0 {
+	ssp-light-position = "40.6 13.2 3";
+	ssp-mag-array = [a2 55 20 6f 93 b0 00 8b cf 35 ba 47 ae b3 fd b3 00 db 91 ab c0 00 a0 ac 09 05 47];
+};
+#elif R0S_HW_REV >= 27
+&contexthub_0 {
+	ssp-light-position = "40.6 13.2 3";
+	fcd-array = [fa 54 88 f3 96 ec 01 e7 cf 34 60 ad ed e4 01 d7 00 16 90 a1 c4 ff 26 b4 0f e7 2b];
+	ssp-mag-array = [fa 54 88 f3 96 ec 01 e7 cf 34 60 ad ed e4 01 d7 00 16 90 a1 c4 ff 26 b4 0f e7 2b];
+	fcd-enable = <1>;
+};
+#endif
+#elif defined(G0S_HW_REV)
+&contexthub_0 {
+	ssp-acc-position = <3>;
+	ssp-mag-position = <3>;
+#if G0S_HW_REV >= 27
+	fcd-enable = <1>;
+#endif
+};
+#endif

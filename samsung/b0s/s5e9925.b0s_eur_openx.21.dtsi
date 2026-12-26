@@ -36,7 +36,7 @@
 				status = "okay";
 			};
 			wlan {
-				nvram-ES = <0x1>; /* NVRAM ES1.0 */			
+				nvram-ES = <1>; /* NVRAM ES1.0 */			
 			};/* end of WIFI */
 		}; /* end of __overlay__ */
 	}; /* end of fragment */
@@ -47,16 +47,16 @@
 			is_sensor_imx754_mirrorflip: is_sensor_imx754_mirrorflip@1A {
 				power_seq {
 					scenario_normal_on {
-						70 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 1900>; gpio = <&gpm11 1 0x1>; };
+						70 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 1900>; gpio = <&gpm11 1 1>; };
 					};
 					scenario_normal_off {
-						10 { pname = "sen_rst_low"; pin = <PIN_OUTPUT 0 1800>; gpio = <&gpm11 1 0x1>; };
+						10 { pname = "sen_rst_low"; pin = <PIN_OUTPUT 0 1800>; gpio = <&gpm11 1 1>; };
 					};
 					scenario_vision_on {
-						70 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 1900>; gpio = <&gpm11 1 0x1>; };
+						70 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 1900>; gpio = <&gpm11 1 1>; };
 					};
 					scenario_vision_off {
-						10 { pname = "sen_rst_low"; pin = <PIN_OUTPUT 0 1800>; gpio = <&gpm11 1 0x1>; };
+						10 { pname = "sen_rst_low"; pin = <PIN_OUTPUT 0 1800>; gpio = <&gpm11 1 1>; };
 					};
 				}; /* end of __power_seq__ */
 			}; /* end of __is_sensor__ */

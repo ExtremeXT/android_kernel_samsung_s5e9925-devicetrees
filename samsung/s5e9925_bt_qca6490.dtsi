@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 Qualcomm QCA6490 Bluetooth device tree source
+ *
+ * Copyright (c) 2021-2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			pinctrl@11C30000 {
+				bt_btwake: bt-btwake {
+					samsung,pins = "gpc8-1";
+					samsung,pin-function = <1>;
+					samsung,pin-pud = <0>;
+					samsung,pin-con-pdn = <3>;
+					samsung,pin-pud-pdn = <0>;
+				};
+			};
+
+			bluetooth: bt_qca6490 {
+				compatible = "qcom,qca6490";
+				gpios = <&s2mps26_gpio 17 GPIO_ACTIVE_HIGH /* BT_EN */
+					 &gpc8 1 GPIO_ACTIVE_HIGH /* BT_WAKE */
+					 &gpa0 3 GPIO_ACTIVE_HIGH /* BT_HOST_WAKE */>;
+				qcom,wl-reset-gpio = <&s2mps26_gpio 18 0>; /* WL_EN */
+				pinctrl-names = "default";
+				pinctrl-0 = <&bt_en &bt_btwake &bt_hostwake>;
+				status = "okay";
+			};
+		};
+	};
+};

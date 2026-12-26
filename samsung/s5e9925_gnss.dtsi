@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 GNSS device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			gnss_mailbox: gnss_mailbox {
+				status = "okay";
+				compatible = "samsung,exynos-gnss-mailbox";
+
+				reg = <0x0 0x14C70000 0x200>; /* MAILBOX AP2GNSS */
+
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI INTREQ__MAILBOX_GNSS2AP IRQ_TYPE_LEVEL_HIGH 0>;
+
+				mbox,name = "gnss_mailbox";
+				mbox,id = <0>;
+
+				num_shared_reg = <4>;
+				shared_reg_offset = <0x100>;
+				use_sw_reset_reg = <0>;
+			};
+
+			gnssif {
+				status = "okay";
+				compatible = "samsung,exynos-gnss";
+
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI INTREQ__ALIVE_GNSS_ACTIVE IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__GNSS_WDOG_RESET IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__GNSS_WAKEUP_INT IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__GNSS_SW_INT IRQ_TYPE_EDGE_RISING 0>;
+
+				interrupt-names = "ACTIVE", "WATCHDOG", "WAKEUP", "SW_INIT";
+				shmem,name = "KEPLER";
+				device_node_name = "gnss_ipc";
+
+				/* Mailbox */
+				mbox_info = <&gnss_mailbox>;
+
+				/* ap2gnss */
+				mbx,int_bcmd = <0>;
+				mbx,int_req_fault_info = <1>;
+				mbx,int_ipc_msg = <2>;
+				mbx,int_ack_wake_set = <3>;
+				mbx,int_ack_wake_clr = <4>;
+
+				/* gnss2ap */
+				mbx,irq_bcmd = <0>;
+				mbx,irq_rsp_fault_info = <1>;
+				mbx,irq_ipc_msg = <2>;
+				mbx,irq_req_wake_clr = <4>;
+				mbx,irq_simple_lock = <15>;
+
+				mbx,reg_bcmd_ctrl = <0>, <1>, <2>, <3>;
+
+				/* Memory */
+				memory-region = <&gnss_rmem>;
+
+				reg_rx_ipc_msg = <1 5>;
+				reg_tx_ipc_msg = <1 4>;
+				reg_rx_head = <1 3>;
+				reg_rx_tail = <1 2>;
+				reg_tx_head = <1 1>;
+				reg_tx_tail = <1 0>;
+				fault_info = <1 2097152 1572864>;
+
+				shmem,code_offset = <0x00000000>;
+				shmem,code_allowed_size = <3670016>;
+				shmem,ipc_offset = <0x00380000>;
+				shmem,ipc_size = <524288>;
+				shmem,ipc_rx_offset = <0x00000000>;
+				shmem,ipc_rx_size = <262144>;
+				shmem,ipc_tx_offset = <0x00040000>;
+				shmem,ipc_tx_size = <262016>;
+				shmem,ipc_reg_offset = <0x0007FF80>;
+				shmem,ipc_reg_size = <128>; /* can afford 32 regs */
+
+				shmem,base_addr = <0x60000000>;
+				shmem,base_addr_2nd = <0xA0000000>;
+			}; /* end of gnssif */
+		};
+	};
+};

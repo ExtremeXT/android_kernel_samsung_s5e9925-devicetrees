@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	kq-mesh {
+		compatible = "samsung,kq-mesh";
+		status = "okay";
+
+		features {
+
+			ecc {
+
+				cl0 {
+					cpu,name = "cortex-a510";
+					cpu,start = <0>;
+					cpu,end = <3>;
+				};
+
+				cl1 {
+					cpu,name = "cortex-a710";
+					cpu,start = <4>;
+					cpu,end = <6>;
+				};
+
+				cl2 {
+					cpu,name = "cortex-x2";
+					cpu,start = <7>;
+					cpu,end = <7>;
+				};
+			};
+
+			user_nad {
+				user_nad,copy_area_len = <2>;
+				user_nad,copy_area_address_arr = <0x08 0x80100000 0x08 0x92800000>;
+				user_nad,copy_area_size_arr = <225443840 216006656>;
+			};
+		};
+	};
+};

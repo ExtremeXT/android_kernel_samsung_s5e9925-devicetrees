@@ -29,7 +29,7 @@
 				pinctrl-0 = <&tray_detect>;
 
 				interrupt-parent = <&gic>;
-				interrupts = <GIC_SPI INTREQ_RESET_REQ IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI INTREQ_RESET_REQ IRQ_TYPE_LEVEL_HIGH 0>;
 				interrupt-names = "RESET_REQ";
 
 				ap2cp_cfg_addr = <0x19020000>;
@@ -71,12 +71,12 @@
 				/* Legacy Buffers (FMT, RAW) */
 				legacy_fmt_head_tail_offset = <0x10>;
 				legacy_fmt_buffer_offset = <0x1000>;
-				legacy_fmt_txq_size = <0x1000>;
-				legacy_fmt_rxq_size = <0x1000>;
+				legacy_fmt_txq_size = <4096>;
+				legacy_fmt_rxq_size = <4096>;
 				legacy_raw_head_tail_offset = <0x20>;
 				legacy_raw_buffer_offset = <0x3000>;
-				legacy_raw_txq_size = <0x1FD000>;
-				legacy_raw_rxq_size = <0x200000>;
+				legacy_raw_txq_size = <2084864>;
+				legacy_raw_rxq_size = <2097152>;
 				legacy_raw_rx_buffer_cached = <0>;
 
 				offset_cmsg_offset = <0x60>;
@@ -87,14 +87,14 @@
 
 				cmsg_offset = <0xC0>;
 				srinfo_offset = <0xF800>;
-				srinfo_size = <0x800>;
+				srinfo_size = <2048>;
 				clk_table_offset = <0x200>;
 				buff_desc_offset = <0x800>;
 				capability_offset = <0xA0>;
 
 				/* capability value */
-				ap_capability_0 = <0x0>;
-				ap_capability_1 = <0x0>;
+				ap_capability_0 = <0>;
+				ap_capability_1 = <0>;
 
 				/*
 				 * Control messages containing two elements
@@ -102,20 +102,20 @@
 				 * <DRAM_V1   [offset from ipc base]>
 				 * <DRAM_V2   [offset from cmsg offset]>
 				 */
-				ap2cp_msg = <DRAM_V2 0x0>;
-				cp2ap_msg = <DRAM_V2 0x4>;
-				ap2cp_united_status = <DRAM_V2 0x8>;
-				cp2ap_united_status = <DRAM_V2 0xC>;
-				ap2cp_llc_status = <DRAM_V2 0x10>;
-				cp2ap_llc_status = <DRAM_V2 0x14>;
+				ap2cp_msg = <DRAM_V2 0>;
+				cp2ap_msg = <DRAM_V2 4>;
+				ap2cp_united_status = <DRAM_V2 8>;
+				cp2ap_united_status = <DRAM_V2 12>;
+				ap2cp_llc_status = <DRAM_V2 16>;
+				cp2ap_llc_status = <DRAM_V2 20>;
 				ap2cp_clatinfo_xlat_v4_addr = <DRAM_V2 0x18>;
 				ap2cp_clatinfo_xlat_addr_0  = <DRAM_V2 0x1C>;
 				ap2cp_clatinfo_xlat_addr_1  = <DRAM_V2 0x20>;
 				ap2cp_clatinfo_xlat_addr_2  = <DRAM_V2 0x24>;
 				ap2cp_clatinfo_xlat_addr_3  = <DRAM_V2 0x28>;
-				ap2cp_clatinfo_index  = <DRAM_V2 0x2C>;
-				ap2cp_kerneltime_sec = <DRAM_V2 0x38>;
-				ap2cp_kerneltime_usec = <DRAM_V2 0x3C>;
+				ap2cp_clatinfo_index  = <DRAM_V2 44>;
+				ap2cp_kerneltime_sec = <DRAM_V2 56>;
+				ap2cp_kerneltime_usec = <DRAM_V2 60>;
 
 				/* Status bit info for mbx_ap2cp_united_status */
 				sbi_lcd_status_mask = <0x1>;
@@ -134,7 +134,9 @@
 				sbi_sys_rev_pos = <6>;
 				sbi_pda_active_mask = <0x1>;
 				sbi_pda_active_pos = <5>;
-				sbi_ap_status_mask = <0xf>;
+				sbi_tx_flowctl_mask = <0x1>;
+				sbi_tx_flowctl_pos = <3>;
+				sbi_ap_status_mask = <0x1>;
 				sbi_ap_status_pos = <1>;
 
 				/* Status bit info for mbx_cp2ap_united_status */
@@ -176,22 +178,22 @@
 				/* CP BTL (Back Trace Log) */
 				cp_btl_node_name = "ramdump_memshare";
 				cp_btl_support_extension = <1>;
-				cp_btl_extension_dram_size = <0x1000>;	/* kb */
+				cp_btl_extension_dram_size = <4096>;	/* kb */
 
 				/* Packet processor */
 				pktproc_use_36bit_addr = <1>;
-				pktproc_cp_base = <0xA 0x90800000>;
+				pktproc_cp_base = <10 0x90800000>;
 
 				pktproc_dl_support = <1>;
 				pktproc_dl_version = <2>;
 
 
 				pktproc_dl_info_rgn_offset = <0x00000000>;
-				pktproc_dl_info_rgn_size = <0x00001000>;
+				pktproc_dl_info_rgn_size = <4096>;
 				pktproc_dl_desc_rgn_offset = <0x00002000>;
-				pktproc_dl_desc_rgn_size = <0x001FE000>;
+				pktproc_dl_desc_rgn_size = <2088960>;
 				pktproc_dl_buff_rgn_offset = <0x00700000>;
-				pktproc_dl_buff_rgn_size = <0x01000000>;
+				pktproc_dl_buff_rgn_size = <16777216>;
 				/* Size of data buffer region is defined by reserved mem size */
 
 				pktproc_dl_info_rgn_cached = <0>;
@@ -206,17 +208,17 @@
 				pktproc_dl_netrx_capacity = <10000>;
 				pktproc_dl_use_napi = <1>;
 				pktproc_dl_use_hw_iocc = <0>;	/* H/W IO cache coherency */
-				pktproc_dl_max_packet_size = <3072>;
+				pktproc_dl_max_packet_size = <2048>;
 				pktproc_dl_use_dedicated_baaw = <1>;
 
 				/* Packet processor for UL */
 				pktproc_ul_support = <1>;
 				pktproc_ul_info_rgn_offset = <0x00001000>;
-				pktproc_ul_info_rgn_size = <0x00001000>;
+				pktproc_ul_info_rgn_size = <4096>;
 				pktproc_ul_desc_rgn_offset = <0x00200000>;
-				pktproc_ul_desc_rgn_size = <0x00100000>;
+				pktproc_ul_desc_rgn_size = <1048576>;
 				pktproc_ul_buff_rgn_offset = <0x00300000>;
-				pktproc_ul_buff_rgn_size = <0x00400000>;
+				pktproc_ul_buff_rgn_size = <4194304>;
 				pktproc_ul_padding_required = <1>; /* for s5123 EVT1 only */
 				pktproc_ul_num_queue = <2>;
 				pktproc_ul_max_packet_size = <2048>;
@@ -244,7 +246,7 @@
 						boost_name = "RPS";
 						target = <TPMON_TARGET_RPS>;
 						extra_idx = <0>;
-						level = <0x03 0x30>;
+						level = <3 48>;
 
 						boost0 {
 							enable = <1>;
@@ -259,14 +261,14 @@
 						boost_name = "GRO";
 						target = <TPMON_TARGET_GRO>;
 						extra_idx = <0>;
-						level = <10000 200000 300000 300000>;
+						level = <2000000 2000000 2000000>;
 
 						boost0 {
 							enable = <1>;
 							measure = <TPMON_MEASURE_TP>;
 							proto = <TPMON_PROTO_ALL>;
-							boost_threshold = <30 100 200>;
-							unboost_threshold_mbps = <10 50 120>;
+							boost_threshold = <100 200>;
+							unboost_threshold_mbps = <50 120>;
 						};
 					};
 
@@ -520,11 +522,11 @@
 				use_sw_reset_reg = <0>;
 
 				interrupt-parent = <&gic>;
-				interrupts = <GIC_SPI INTREQ__MAILBOX_CP2AP_0 IRQ_TYPE_LEVEL_HIGH>,
-						<GIC_SPI INTREQ__MAILBOX_CP2AP_1 IRQ_TYPE_LEVEL_HIGH>,
-						<GIC_SPI INTREQ__MAILBOX_CP2AP_2 IRQ_TYPE_LEVEL_HIGH>,
-						<GIC_SPI INTREQ__MAILBOX_CP2AP_3 IRQ_TYPE_LEVEL_HIGH>,
-						<GIC_SPI INTREQ__MAILBOX_CP2AP_4 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI INTREQ__MAILBOX_CP2AP_0 IRQ_TYPE_LEVEL_HIGH 0>,
+						<GIC_SPI INTREQ__MAILBOX_CP2AP_1 IRQ_TYPE_LEVEL_HIGH 0>,
+						<GIC_SPI INTREQ__MAILBOX_CP2AP_2 IRQ_TYPE_LEVEL_HIGH 0>,
+						<GIC_SPI INTREQ__MAILBOX_CP2AP_3 IRQ_TYPE_LEVEL_HIGH 0>,
+						<GIC_SPI INTREQ__MAILBOX_CP2AP_4 IRQ_TYPE_LEVEL_HIGH 0>;
 
 				cp_mailbox_irqs {
 					/*
@@ -587,7 +589,7 @@
 						region,index = <SHMEM_CP>;
 						region,rmem = <0>;
 						region,offset = <0x00000000>;
-						region,size = <0x0D000000>;
+						region,size = <218103808>;
 						region,cached = <0>;
 					};
 					vss {
@@ -595,7 +597,7 @@
 						region,index = <SHMEM_VSS>;
 						region,rmem = <0>;
 						region,offset = <0x0D000000>;
-						region,size = <0x00800000>;
+						region,size = <8388608>;
 						region,cached = <0>;
 					};
 					ipc {
@@ -603,7 +605,7 @@
 						region,index = <SHMEM_IPC>;
 						region,rmem = <1>;
 						region,offset = <0x0>;
-						region,size = <0x00800000>;
+						region,size = <8388608>;
 						region,cached = <0>;
 					};
 					pktproc {
@@ -611,7 +613,7 @@
 						region,index = <SHMEM_PKTPROC>;
 						region,rmem = <1>;
 						region,offset = <0x00800000>;
-						region,size = <0x00800000>;
+						region,size = <8388608>;
 						/* Cached information is defined by pktproc itself */
 					};
 					l2b {
@@ -619,14 +621,14 @@
 						region,index = <SHMEM_L2B>;
 						region,rmem = <1>;
 						region,offset = <0x01000000>;
-						region,size = <0x08C00000>;
+						region,size = <146800640>;
 					};
 					ddm {
 						region,name = "DDM";
 						region,index = <SHMEM_DDM>;
 						region,rmem = <1>;
 						region,offset = <0x09C00000>;
-						region,size = <0x00400000>;
+						region,size = <4194304>;
 						/* Cached information is defined by ddm itself */
 					};
 					btl {
@@ -634,7 +636,7 @@
 						region,index = <SHMEM_BTL>;
 						region,rmem = <1>;
 						region,offset = <0x0A000000>;
-						region,size = <0x02000000>;
+						region,size = <33554432>;
 						region,cached = <0>;
 					};
 					btle {
@@ -642,7 +644,7 @@
 						region,index = <SHMEM_BTL_EXT>;
 						region,rmem = <1>;
 						region,offset = <0x0C000000>;
-						region,size = <0x02000000>;
+						region,size = <33554432>;
 						region,cached = <0>;
 					};
 				};
@@ -660,9 +662,9 @@
 				buff_rgn_cached = <0>;
 
 				info_rgn_offset = <0x00000000>;
-				info_rgn_size = <0x00000100>;
+				info_rgn_size = <256>;
 				desc_rgn_offset = <0x00000100>;
-				desc_rgn_size = <0x00007F00>;
+				desc_rgn_size = <32512>;
 				buff_rgn_offset = <0x00008000>;
 
 				max_packet_size = <32768>;
@@ -677,7 +679,7 @@
 				compatible = "samsung,cpif-sysmmu";
 				reg = <0x0 0x1A270000 0x10000>;
 				interrupt-parent = <&gic>;
-				interrupts = <0 INTREQ__SYSMMU_MODEM_S1_NONSECURE IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__SYSMMU_MODEM_S1_NONSECURE IRQ_TYPE_LEVEL_HIGH 0>;
 				interrupt-names = "SYSMMU_MODEM_S1";
 				qos = <15>;
 				port-name = "CPIF";
@@ -690,7 +692,7 @@
 &pinctrl_1 {
 	tray_detect: tray_detect {
 		samsung,pins = "gpm14-0";
-		samsung,pin-function = <0xf>;
+		samsung,pin-function = <15>;
 		samsung,pin-pud = <0>;
 	};
 };

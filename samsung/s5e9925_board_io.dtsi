@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 shared board I/O overlays (serial, pinctrl, DP, PCIe, I2C)
+ *
+ * Copyright (c) 2020-2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&serial_0 {
+	status = "okay";
+#if defined(CONFIG_SEC_FACTORY)
+	samsung,uart-logging;
+#endif
+};
+
+&serial_1 {
+	samsung,rts-trig-level = <1>;
+	samsung,rts-gpio-control;
+	samsung,uart-logging;
+	samsung,uart-panic-log;
+	status = "okay";
+};
+
+&pinctrl_0 {
+	key_volup: key-volup {
+		samsung,pins = "gpa3-0";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <3>;
+	};
+
+	attn_irq: attn-irq {
+		samsung,pins = "gpa1-2";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <3>;
+	};
+
+	attn_input: attn-input {
+		samsung,pins = "gpa1-2";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+	};
+
+#if defined(B0S_HW_REV) || defined(G0S_HW_REV)
+	wlan_host_wake: wlan_host_wake {
+		samsung,pins = "gpa0-2";
+		samsung,pin-function = <0xf>; /* EXT INT */
+		samsung,pin-pud = <1>;
+	};
+#endif
+};
+
+&drmdp {
+	status = "okay";
+	dp,aux_sw_oe = <&s2mps26_gpio 0 0>;
+	dp,sbu_sw_sel = <&s2mps26_gpio 1 0>;
+	dp,usb_con_sel = <&gpc7 1 0>;
+#if defined(B0S_HW_REV)
+	dp,phy_tuning = <1>;
+#endif
+	pinctrl-names = "default";
+};
+
+#if defined(B0S_HW_REV) || defined(G0S_HW_REV)
+&pcie_0 {
+	pinctrl-names = "active", "idle";
+	pinctrl-0 = <&pcie0_clkreq &pcie0_perst &wlan_host_wake>;
+	pinctrl-1 = <&pcie0_clkreq &pcie0_perst &wlan_host_wake>;
+	status = "okay";
+	chip-ver = <1>;
+	use-sysmmu = "true";
+	use-ia = "true";
+	use-msi = "true";
+	use-cache-coherency = "false";
+	pcie,wlan-gpio = <&s2mps26_gpio 18 1>;
+	ep-device-name = "WIFI";
+	ep-ver = <0x04389>;
+	ep-device-type = <EP_BCM_WIFI>;
+};
+#endif
+
+&hsi2c27_bus {
+	samsung,pin-pud = <3>;
+};
+
+#if defined(R0S_HW_REV)
+#include "s5e9925_aud_pinctrl.dtsi"
+#endif
+
+/* I2C_CMGP01 */
+&hsi2c_27 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "disabled";
+	samsung,reset-before-trans;
+	touchscreen@48 {
+		status = "disabled";
+		compatible = "sec,sec_ts";
+		reg = <0x48>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&attn_irq>;
+		pinctrl-1 = <&attn_input>;
+		pressure-sensor = "Y";
+		sec,irq_gpio = <&gpa1 2 0>;
+		sec,irq_type = <8200>;
+		sec,max_coords = <4095 4095>;
+		sec,mis_cal_check = <1>;
+		sec,regulator_dvdd = "vdd2"; // VDD_TSP0_1P8
+		sec,regulator_avdd = "vdd3"; // VDD_TSP0_3P0
+		sec,regulator_boot_on;
+		sec,always_lpmode = <1>;
+		sec,project_name = "pamir";
+	};
+};
+
+&hsi2c_4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "disabled";
+	samsung,reset-before-trans;
+	touchscreen@48 {
+		status = "disabled";
+		compatible = "sec,sec_ts";
+		reg = <0x48>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&attn_irq>;
+		pinctrl-1 = <&attn_input>;
+		pressure-sensor = "Y";
+		sec,irq_gpio = <&gpa1 2 0>;
+		sec,irq_type = <8200>;
+		sec,max_coords = <4095 4095>;
+		sec,mis_cal_check = <1>;
+#if defined(B0S_HW_REV)
+		sec,regulator_dvdd = "vdd2"; // VDD_TSP0_1P8
+		sec,regulator_avdd = "vdd3"; // VDD_TSP0_3P0
+#else
+		sec,regulator_dvdd = "vdd_ldo28";
+		sec,regulator_avdd = "vdd_ldo17s";
+#endif
+		sec,regulator_boot_on;
+		sec,always_lpmode = <1>;
+		sec,project_name = "pamir";
+	};
+};

@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+	tsp_int_active: tsp_int_active {
+		samsung,pins = "gpa1-2";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+
+	tsp_int_sleep: tsp_int_sleep {
+		samsung,pins = "gpa1-2";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&spi_2 {
+	#address-cells = <0x01>;
+	#size-cells = <0>;
+	status = "ok";
+	pinctrl-0 = <&spi_bus>;
+	dmas;
+
+	tsp_stm_spi: touchscreen@0 {
+		status = "ok";
+		compatible = "stm,stm_ts_spi";
+		reg = <0x00>;
+		spi-max-frequency = <10000000>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&tsp_int_active>;
+		pinctrl-1 = <&tsp_int_sleep>, <&tsp_spi_sleep>;
+#if defined(B0S_HW_REV) && B0S_HW_REV == 19
+		tsp_io_ldo-supply = <&s2dos05_l2>;
+		tsp_avdd_ldo-supply = <&s2dos05_l3>;
+#else
+		tsp_io_ldo-supply = <&l28_reg>;
+		tsp_avdd_ldo-supply = <&s_l17_reg>;
+#endif
+		sec,irq_gpio = <&gpa1>, <2 0>;
+		sec,gpio_spi_cs = <&gpp2>, <3 0>;
+#if defined(R0S_HW_REV)
+		sec,project_name = "r0s";
+#elif defined(G0S_HW_REV)
+		sec,project_name = "g0s";
+#else
+		sec,project_name = "b0s";
+#endif
+		sec,ss_touch_num = <1>;
+#if (defined(B0S_HW_REV) && B0S_HW_REV == 19) || (defined(G0S_HW_REV) && G0S_HW_REV == 19)
+		sec,tclm_level = <1>;
+		sec,afe_base = <0>;
+#elif defined(R0S_HW_REV)
+		sec,tclm_level = <2>;
+		sec,afe_base = <8>;
+#elif defined(G0S_HW_REV)
+		sec,tclm_level = <2>;
+		sec,afe_base = <16>;
+#else
+		sec,tclm_level = <2>;
+		sec,afe_base = <17>;
+#endif
+		sec,area-size = <133 266 341>;
+		sec,max_coords = <4096 4096>;
+		enable_settings_aot;
+		support_dex_mode;
+		support_mis_calibration_test;
+		support_ear_detect_mode;
+		support_open_short_test;
+#if defined(B0S_HW_REV) && B0S_HW_REV == 19
+		sec,firmware_name = "tsp_stm/fts2ba61y_b0_fake.bin";
+#elif defined(G0S_HW_REV) && G0S_HW_REV == 19
+		sec,firmware_name = "tsp_stm/fts9cu80f_q2.bin";
+#elif defined(R0S_HW_REV)
+		sec,firmware_name = "tsp_stm/fts2ba61y_r0.bin";
+#elif defined(G0S_HW_REV)
+		sec,firmware_name = "tsp_stm/fts2ba61y_g0.bin";
+#else
+		sec,firmware_name = "tsp_stm/fts2ba61y_b0.bin";
+#endif
+		support_rawdata_map_num = <5>;
+		sec,enable_sysinput_enabled;
+		sync-reportrate-120;
+		support_fod;
+#if (defined(B0S_HW_REV) && B0S_HW_REV == 19) || (defined(G0S_HW_REV) && G0S_HW_REV == 19)
+		sec,bringup = <1>;
+#else
+		sec,bringup = <0>;
+#endif
+		sec,dump_ic_ver = <1>;
+		support_input_monitor;
+
+		controller-data {
+			cs-gpio = <&gpp2>, <3 0>;
+			samsung,spi-feedback-delay = <0>;
+		};
+	};
+};
+
+&pinctrl_7 {
+	tsp_spi_sleep: tsp_spi_sleep {
+		samsung,pins = "gpp2-3", "gpp2-2", "gpp2-1", "gpp2-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <1>;
+	};
+
+	spi_bus: spi_bus {
+		samsung,pins = "gpp2-3", "gpp2-2", "gpp2-1", "gpp2-0";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};

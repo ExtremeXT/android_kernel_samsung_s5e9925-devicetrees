@@ -749,8 +749,8 @@
 			sec-audio-debug {
 				compatible = "samsung,audio-debug";
 				status = "okay";
-				abox_dbg_size_min = <0x600000>;
-				abox_slog_size_min = <0x0>;
+				abox_dbg_size_min = <6291456>;
+				abox_slog_size_min = <0>;
 			};
 		}; /* end of __overlay__ */
 	}; /* end of fragment */
@@ -896,16 +896,41 @@
 		samsung,area = <1>;
 		samsung,offset = <0x684800>;
 	};
+
+	ext_bin_19: ext-bin@19 {
+		compatible = "samsung,abox-ext-bin";
+		samsung,name = "sb_ll.bin";
+		samsung,area = <1>;
+		samsung,offset = <0x237c800>;
+	};
+
+	ext_bin_20: ext-bin@20 {
+		compatible = "samsung,abox-ext-bin";
+		samsung,name = "leaudio_enc.bin";
+		samsung,area = <1>;
+		samsung,offset = <0x2460000>;
+	};
+
+	ext_bin_21: ext-bin@21 {
+		compatible = "samsung,abox-ext-bin";
+		samsung,name = "leaudio_dec.bin";
+		samsung,area = <1>;
+		samsung,offset = <0x24a0000>;
+	};
 };
 
 &abox_uaif_3 {
 	pinctrl-names;
 };
 
+&vts {
+	samsung,max-model-size = <67584>;
+};
+
 &pinctrl_0 {
 	spk_amp_int: spk-amp-int {
 		samsung,pins = "gpa1-4";
-		samsung,pin-function = <0xf>;
+		samsung,pin-function = <15>;
 		samsung,pin-pud = <0>;
 		samsung,pin-drv = <0>;
 	};
@@ -955,7 +980,7 @@
 		compatible = "cirrus,cs35l41";
 		reg = <0x40>;
 		interrupt-parent = <&gpa1>;
-		interrupts = <4 0 0>;
+		interrupts = <4 0 0 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&cs35l41_r_reset>;
 		reset-gpios = <&gpb3 0 0>;
@@ -969,28 +994,28 @@
 		cirrus,use-fsync-errata;
 		cirrus,bd-max-temp = <110>;
 
-		cirrus,asp-sdout-hiz = <0x3>;
+		cirrus,asp-sdout-hiz = <3>;
 
 		cirrus,dsp-noise-gate-enable;
-		cirrus,dsp-noise-gate-delay = <0x4>;
-		cirrus,dsp-noise-gate-threshold = <0x6>;
+		cirrus,dsp-noise-gate-delay = <4>;
+		cirrus,dsp-noise-gate-threshold = <6>;
 
-		cirrus,hw-noise-gate-select = <0x3F>;
-		cirrus,hw-noise-gate-delay = <0x4>;
-		cirrus,hw-noise-gate-threshold = <0x6>;
+		cirrus,hw-noise-gate-select = <63>;
+		cirrus,hw-noise-gate-delay = <4>;
+		cirrus,hw-noise-gate-threshold = <6>;
 
 		cirrus,boost-peak-milliamp = <4100>;
 
 		cirrus,classh-internal-algo {
-			cirrus,classh-headroom = <0xb>;
-			cirrus,classh-release-rate = <0x4>;
-			cirrus,classh-mem-depth = <0x5>;
-			cirrus,classh-wk-fet-delay = <0x4>;
-			cirrus,classh-wk-fet-thld = <0x1>;
+			cirrus,classh-headroom = <11>;
+			cirrus,classh-release-rate = <4>;
+			cirrus,classh-mem-depth = <5>;
+			cirrus,classh-wk-fet-delay = <4>;
+			cirrus,classh-wk-fet-thld = <1>;
 		};
 
 		cirrus,gpio-config2 {
-			cirrus,gpio-src-select = <0x2>;
+			cirrus,gpio-src-select = <2>;
 			cirrus,gpio-output-enable;
 		};
 
@@ -1006,7 +1031,7 @@
 		compatible = "cirrus,cs35l41";
 		reg = <0x41>;
 		interrupt-parent = <&gpa1>;
-		interrupts = <4 0 0>;
+		interrupts = <4 0 0 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&cs35l41_l_reset>;
 		reset-gpios = <&gpb3 3 0>;
@@ -1019,28 +1044,28 @@
 		cirrus,use-fsync-errata;
 		cirrus,bd-max-temp = <100>;
 
-		cirrus,asp-sdout-hiz = <0x3>;
+		cirrus,asp-sdout-hiz = <3>;
 
 		cirrus,dsp-noise-gate-enable;
-		cirrus,dsp-noise-gate-delay = <0x4>;
-		cirrus,dsp-noise-gate-threshold = <0x6>;
+		cirrus,dsp-noise-gate-delay = <4>;
+		cirrus,dsp-noise-gate-threshold = <6>;
 
-		cirrus,hw-noise-gate-select = <0x3F>;
-		cirrus,hw-noise-gate-delay = <0x4>;
-		cirrus,hw-noise-gate-threshold = <0x6>;
+		cirrus,hw-noise-gate-select = <63>;
+		cirrus,hw-noise-gate-delay = <4>;
+		cirrus,hw-noise-gate-threshold = <6>;
 
 		cirrus,boost-peak-milliamp = <4100>;
 
 		cirrus,classh-internal-algo {
-			cirrus,classh-headroom = <0xb>;
-			cirrus,classh-release-rate = <0x4>;
-			cirrus,classh-mem-depth = <0x5>;
-			cirrus,classh-wk-fet-delay = <0x4>;
-			cirrus,classh-wk-fet-thld = <0x1>;
+			cirrus,classh-headroom = <11>;
+			cirrus,classh-release-rate = <4>;
+			cirrus,classh-mem-depth = <5>;
+			cirrus,classh-wk-fet-delay = <4>;
+			cirrus,classh-wk-fet-thld = <1>;
 		};
 
 		cirrus,gpio-config2 {
-			cirrus,gpio-src-select = <0x2>;
+			cirrus,gpio-src-select = <2>;
 			cirrus,gpio-output-enable;
 		};
 

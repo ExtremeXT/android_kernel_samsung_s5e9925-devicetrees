@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	sec_abc {
+		compatible = "samsung,sec_abc";
+		status = "okay";
+
+		abc_spec_type1 {
+			module_list = "gpu", "gpu_qc", "gpu_qc", "camera", "camera", "vib";
+			name_list = "gpu_fault", "gpu_fault", "gpu_page_fault", "mipi_overflow", "i2c_fail", "int_gnd_short";
+			threshold_cnt = <20 2 20 1 1 25>;
+			threshold_time = <1200 1200 1200 0 0 5>;
+		};
+	};
+
+	abc_hub {
+		compatible = "samsung,abc_hub";
+		status = "okay";
+
+		bootc {
+			bootc,time_spec_user = <100000>;
+			bootc,time_spec_eng = <150000>;
+			bootc,time_spec_fac = <100000>;
+		};
+	};
+
+	sec_abc_detect_conn {
+		compatible = "samsung,sec_abc_detect_conn";
+		status = "okay";
+		sec,det_conn_gpios = <&gpa0>, <5 0>;
+		sec,det_conn_name = "SUB_CONNECT";
+		sec,det_conn_irq_type = <0x03>;
+		pinctrl-0 = <&sub_detect_conn_setting>;
+		pinctrl-names = "default";
+	};
+};
+
+&pinctrl_0 {
+	sub_detect_conn_setting: sub-detect-conn-setting {
+		samsung,pins = "gpa0-5";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};

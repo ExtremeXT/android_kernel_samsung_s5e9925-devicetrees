@@ -21,10 +21,10 @@
 				status = "okay";
 
 				interrupt-parent = <&gic>;
-				interrupts = <GIC_SPI INTREQ__DIT_RxDst00 IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RxDst1 IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RxDst2 IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_TxDst0 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI INTREQ__DIT_RxDst00 IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__DIT_RxDst1 IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__DIT_RxDst2 IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI INTREQ__DIT_TxDst0 IRQ_TYPE_LEVEL_HIGH 0>;
 				interrupt-names = "DIT-RxDst00", "DIT-RxDst1", "DIT-RxDst2", "DIT-Tx";
 
 				reg = <0x0 0x1A4F0000 0x00010000>, <0x0 0x1A420000 0x00002000>;
@@ -32,7 +32,7 @@
 
 				/* DIT_SHARABILITY_CTRL */
 				dit_sharability_offset = <0x00001028>;
-				dit_sharability_value = <0x00000006>;
+				dit_sharability_value = <6>;
 
 				dit_hw_capabilities = <(
 					DIT_CAP_MASK_NONE)>;

@@ -174,29 +174,43 @@
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 744	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 744>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode6 { /* SENSOR_HM3_4000X2252_30FPS_DL_R12 */
-						common = <4000 2252 30 0 28 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode6 { /* SENSOR_HM3_4000X2668_30FPS_DL */
+						common = <4000 2668 30 0 20 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 2668	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 2668>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 664	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 664>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode7 { /* SENSOR_HM3_4000X2668_30FPS_DL_R12 */
+						common = <4000 2668 30 0 23 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 2668	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 2668>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 664	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 664>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode8 { /* SENSOR_HM3_4000X2252_30FPS_DL_R12 */
+						common = <4000 2252 30 0 35 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 2252	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 2252>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 560	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 560>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode7 { /* SENSOR_HM3_4000X2252_30FPS_3S3A */
-						common = <4000 2252 30 0 22 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode9 { /* SENSOR_HM3_4000X2252_30FPS_3S3A */
+						common = <4000 2252 30 0 29 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 2252	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 2252>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 560	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 560>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { vvalid_time = <7660>; ex_mode_extra = <EX_EXTRA_VIDEO>; };
 					};
-					mode8 { /* SENSOR_HM3_4000X2252_30FPS_DL */
-						common = <4000 2252 30 0 25 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode10 { /* SENSOR_HM3_4000X2252_30FPS_DL */
+						common = <4000 2252 30 0 32 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 2252	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 2252>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 560	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 560>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode9 { /* SENSOR_HM3_4000X3000_60FPS_3S3A */
+					mode11 { /* SENSOR_HM3_4000X3000_60FPS_3S3A */
 						common = <4000 3000 60 0 16 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 3000	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 3000>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
@@ -204,7 +218,7 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { ex_mode_extra = <EX_EXTRA_VIDEO>; };
 					};
-					mode10 { /* SENSOR_HM3_4000X3000_60FPS_3S3A_R12 */
+					mode12 { /* SENSOR_HM3_4000X3000_60FPS_3S3A_R12 */
 						common = <4000 3000 60 0 17 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 3000	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 3000>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
@@ -212,60 +226,74 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { ex_mode_extra = <EX_EXTRA_VIDEO>; };
 					};
-					mode11 { /* SENSOR_HM3_4000X2252_60FPS_3S3A */
-						common = <4000 2252 60 0 32 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode13 { /* SENSOR_HM3_4000X2668_60FPS_3S3A */
+						common = <4000 2668 60 0 25 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 2668	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 2668>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 664	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 664>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode14 { /* SENSOR_HM3_4000X2668_60FPS_3S3A_R12 */
+						common = <4000 2668 60 0 26 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 2668	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 2668>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 664	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 664>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode15 { /* SENSOR_HM3_4000X2252_60FPS_3S3A */
+						common = <4000 2252 60 0 39 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 2252	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 2252>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 560	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 560>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { vvalid_time = <7660>; };
 					};
-					mode12 { /* SENSOR_HM3_4000X2252_60FPS_3S3A_R12 */
-						common = <4000 2252 60 0 33 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode16 { /* SENSOR_HM3_4000X2252_60FPS_3S3A_R12 */
+						common = <4000 2252 60 0 40 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 2252	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 2252>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1992 560	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1992 560>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { vvalid_time = <7660>; ex_mode_extra = <EX_EXTRA_VIDEO>; };
 					};
-					mode13 { /* SENSOR_HM3_3840X2160_120FPS */
-						common = <3840 2160 120 0 36 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode17 { /* SENSOR_HM3_3840X2160_120FPS */
+						common = <3840 2160 120 0 43 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 3840 2160	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3840 2160>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1920 540	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1920 540>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode14 { /* SENSOR_HM3_3328X1872_120FPS */
-						common = <3328 1872 120 0 37 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode18 { /* SENSOR_HM3_3328X1872_120FPS */
+						common = <3328 1872 120 0 44 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 3328 1872	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3328 1872>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1664 468	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1664 468>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode15 { /* SENSOR_HM3_1984X1488_30FPS */
-						common = <1984 1488 30 0 40 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode19 { /* SENSOR_HM3_1984X1488_30FPS */
+						common = <1984 1488 30 0 49 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 1984 1488	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1984 1488>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 992 372	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 992 372>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { vvalid_time = <5090>; };
 					};
-					mode16 { /* SENSOR_HM3_1920X1080_240FPS */
-						common = <1920 1080 240 0 41 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode20 { /* SENSOR_HM3_1920X1080_240FPS */
+						common = <1920 1080 240 0 50 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 1920 1080	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1920 1080>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 960 270	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 960 270>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode17 { /* SENSOR_HM3_992X744_120FPS */
-						common = <992 744 120 0 42 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_NONE>;
+					mode21 { /* SENSOR_HM3_992X744_120FPS */
+						common = <992 744 120 0 51 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_NONE>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 992 744	/* out */ HW_FORMAT_RAW10 VC_NOTHING 992 744>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { binning = <6000>; special_mode = <IS_SPECIAL_MODE_FASTAE>; };
 					};
-					mode18 { /* SENSOR_HM3_12000X9000_10FPS */
+					mode22 { /* SENSOR_HM3_12000X9000_10FPS */
 						common = <12000 9000 10 0 0 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL EX_AI_REMOSAIC>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 12000 9000	/* out */ HW_FORMAT_RAW10 VC_NOTHING 12000 9000>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
@@ -273,7 +301,7 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { special_mode = <IS_SPECIAL_MODE_REMOSAIC>; };
 					};
-					mode19 { /* SENSOR_HM3_4000X3000_30FPS_DL EX_AEB*/
+					mode23 { /* SENSOR_HM3_4000X3000_30FPS_DL EX_AEB*/
 						common = <4000 3000 30 0 10 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL EX_AEB>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 4000 3000	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 3000>;
 						vc1 = </* in */ 1 HW_FORMAT_RAW10 4000 3000	/* out */ HW_FORMAT_RAW10 VC_NOTHING 4000 3000>;
@@ -281,7 +309,7 @@
 						vc3 = </* in */ 3 HW_FORMAT_RAW10_POTF 1992 744	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { max_fps = <60>; };
 					};
-					mode20 { /* SENSOR_HM3_4000X3000_30FPS_DL_R12 EX_AEB*/
+					mode24 { /* SENSOR_HM3_4000X3000_30FPS_DL_R12 EX_AEB*/
 						common = <4000 3000 30 0 13 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL EX_AEB>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW12 4000 3000	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 3000>;
 						vc1 = </* in */ 1 HW_FORMAT_RAW12 4000 3000	/* out */ HW_FORMAT_RAW12 VC_NOTHING 4000 3000>;
@@ -289,33 +317,55 @@
 						vc3 = </* in */ 3 HW_FORMAT_RAW10_POTF 1992 744	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { max_fps = <60>; };
 					};
-					mode21 { /* SENSOR_HM3_2800X2100_30FPS_DL */
-						common = <2800 2100 30 0 38 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode25 { /* SENSOR_HM3_2800X2100_30FPS_DL */
+						common = <2800 2100 30 0 45 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 2800 2100	/* out */ HW_FORMAT_RAW10 VC_NOTHING 2800 2100>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1400 522	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1400 522>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 					};
-					mode22 { /* SENSOR_HM3_2800X2100_30FPS_DL_R12 */
-						common = <2800 2100 30 0 39 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+					mode26 { /* SENSOR_HM3_2800X2100_30FPS_DL_R12 */
+						common = <2800 2100 30 0 46 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW12 2800 2100	/* out */ HW_FORMAT_RAW12 VC_NOTHING 2800 2100>;
 						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1400 522	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1400 522>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode27 { /* SENSOR_HM3_2000X1500_30FPS */
+						common = <2000 1500 30 0 47 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 2000 1500	/* out */ HW_FORMAT_RAW10 VC_NOTHING 2000 1500>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1000 372	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1000 372>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode28 { /* SENSOR_HM3_2000X1128_30FPS */
+						common = <2000 1128 30 0 48 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 2000 1128	/* out */ HW_FORMAT_RAW10 VC_NOTHING 2000 1128>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1000 276	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1000 276>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+					};
+					mode29 { /* SENSOR_HM3_7680X4320_30FPS */
+						common = <7680 4320 30 0 3 CSI_DATA_LANES_3 2502 CSI_MODE_VC_DT LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 7680 4320	/* out */ HW_FORMAT_RAW10 VC_NOTHING 7680 4320>;
+						vc1 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 2 HW_FORMAT_RAW10_POTF 1280 720	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 1280 720>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0		/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { binning = <1000>; };
 					};
 				};
 
 
 				power_seq {
 					use = <1>;
-					gpio_mclk = <&gpg1 2 0x1>;
+					gpio_mclk = <&gpg1 2 1>;
 					scenario_normal_on {
 						sensor_scenario = <SENSOR_SCENARIO_NORMAL>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 0x1>; };
+						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 1>; };
 						15 { pname = "VDDOIS_3.3V_CAM"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN3 1>; };
 						16 { pname = "VDDOIS_3.3V_SUB"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN9 1>; };
 						20 { pname = "VDDIO_1.8V_CAM"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN2 1>; };
@@ -330,7 +380,7 @@
 						90 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
 						100 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						110 { pname = "MCLK"; pin = <PIN_MCLK 1 1500>; };
-						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 8200>; gpio = <&gpc0 0 0x1>; };
+						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 8200>; gpio = <&gpc0 0 1>; };
 					};
 
 					scenario_normal_off {
@@ -339,7 +389,7 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						10 { pname = "VDDAF_3.3V_CAM"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN4 0>; };
 						16 { pname = "VDDAFOIS_3.0V_SUB2"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN7 0>; };
 						17 { pname = "VDDA_AF_OIS_3.0V_SUB2"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN8 0>; };
@@ -362,7 +412,7 @@
 						sensor_scenario = <SENSOR_SCENARIO_VISION>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
 
-						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 0x1>; };
+						10 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpc0 0 1>; };
 						15 { pname = "VDDOIS_3.3V_CAM"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN3 1>; };
 						16 { pname = "VDDOIS_3.3V_SUB"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN9 1>; };
 						20 { pname = "VDDIO_1.8V_CAM"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN2 1>; };
@@ -377,14 +427,14 @@
 						90 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
 						100 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						110 { pname = "MCLK"; pin = <PIN_MCLK 1 1500>; };
-						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 8200>; gpio = <&gpc0 0 0x1>; };
+						120 { pname = "sen_rst high"; pin = <PIN_OUTPUT 1 8200>; gpio = <&gpc0 0 1>; };
 					};
 
 					scenario_vision_off {
 						sensor_scenario = <SENSOR_SCENARIO_VISION>;
 						gpio_scenario = <GPIO_SCENARIO_OFF>;
 
-						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						5 { pname = "sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						10 { pname = "VDDAF_3.3V_CAM"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN4 0>; };
 						16 { pname = "VDDAFOIS_3.0V_SUB2"; pin = <PIN_REGULATOR 0 0>; share = <SRT_RELEASE SHARED_PIN7 0>; };
 						17 { pname = "VDDOIS_1.8V_SUB"; pin = <PIN_REGULATOR 0 0>; share = <SRT_RELEASE SHARED_PIN6 0>; };
@@ -409,7 +459,7 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value delay voltage>; gpio = <gpx# # 0x1>; */
-						5 { pname = "(retention) sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 0x1>; };
+						5 { pname = "(retention) sen_rst low"; pin = <PIN_OUTPUT 0 10>; gpio = <&gpc0 0 1>; };
 						10 { pname = "MCLK"; pin = <PIN_MCLK 0 0>; };
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };

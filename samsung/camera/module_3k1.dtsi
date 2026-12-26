@@ -147,11 +147,19 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { votf = <0>; };
 					};
+					mode7 {
+						common = <1920 1080 240 0 7 CSI_DATA_LANES_4 2303 CSI_MODE_VC_ONLY LRTE_DISABLE PD_MSPD_TAIL EX_NONE>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 1920 1080	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1920 1080>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 240 268	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 240 268>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
 				};
 
 				power_seq {
 					use = <1>;
-					gpio_mclk = <&gpg1 3 0x1>;
+					gpio_mclk = <&gpg1 3 1>;
 					scenario_normal_on {
 						sensor_scenario = <SENSOR_SCENARIO_NORMAL>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
@@ -169,7 +177,7 @@
 						40 { pname = "VDDD_1.05V_SUB"; pin = <PIN_REGULATOR 1 1000>; };
 						45 { pname = "VDDD_1.8V_OIS"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN7 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 10>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpp7 3 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpp7 3 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 9000>; };
 					};
@@ -184,7 +192,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpp7 3 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpp7 3 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 100>; };
 						70 { pname = "VDDAF_2.8V_SUB"; pin = <PIN_REGULATOR 0 0>; share = <SRT_RELEASE SHARED_PIN5 0>; };
 						75 { pname = "VDDAF_3.2V_CAM"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN4 0>; };
@@ -215,7 +223,7 @@
 						40 { pname = "VDDD_1.05V_SUB"; pin = <PIN_REGULATOR 1 1000>; };
 						45 { pname = "VDDD_1.8V_OIS"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN7 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 10>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpp7 3 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 0>; gpio = <&gpp7 3 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 9000>; };
 					};
@@ -230,7 +238,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpp7 3 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpp7 3 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 100>; };
 						70 { pname = "VDDAF_2.8V_SUB"; pin = <PIN_REGULATOR 0 0>; share = <SRT_RELEASE SHARED_PIN5 0>; };
 						75 { pname = "VDDAF_3.2V_CAM"; pin = <PIN_REGULATOR 0 10>; share = <SRT_RELEASE SHARED_PIN4 0>; };

@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_1 {
+	ldo_gpio0: ldo_gpio0 {
+		samsung,pins = "gpm9-1";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0>;
+	};
+};

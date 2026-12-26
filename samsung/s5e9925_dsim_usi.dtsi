@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 DSIM and USI device tree source
+ *
+ * Copyright (c) 2020-2023 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&drmdsim_0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	hs_pll_timing = <&dsim_hs_pll_timing>;
+
+	drmpanel0: drmpanel {
+		compatible = "samsung,mcd-panel-samsung-drv";
+		reset-gpios = <&gpc7 0 GPIO_ACTIVE_HIGH>;
+		dsim_mode = <&dsim_modes>;
+		reg = <0>;
+	};
+};
+
+
+&usi_5 {
+	usi_v2_mode = "i2c";
+	status = "okay";
+};
+
+&usi_6 {
+	usi_v2_mode = "spi";
+	status = "okay";
+};

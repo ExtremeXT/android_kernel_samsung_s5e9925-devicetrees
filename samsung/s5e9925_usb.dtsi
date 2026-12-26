@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 USB controller and PHY device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&udc {
+	status = "okay";
+};
+
+&usbdrd_dwc3 {
+	status = "okay";
+	maximum-speed = "super-speed";
+	usb_audio_offloading = <1>;
+	abox = <&abox>;
+	xhci_use_uram_for_audio = <1>;
+
+	vdd_ldo5-supply = <&l5_reg>;
+	vdd_ldo7-supply = <&l7_reg>;
+	vdd_ldo20-supply = <&l20_reg>;
+	vdd_ldo16s-supply = <&s_l16_reg>;
+};
+
+&pinctrl_7 {
+	usb3p1_con_sel: usb3p1-con-sel {
+		samsung,pins = "gpc7-1";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <3>;
+	};
+};
+
+&usbdrd_phy0 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3p1_con_sel>;
+	phy,gpio_phy_port = <&gpc7 1 0>;
+	hs_tune_param = <&usb_hs_tune>;
+	ss_tune_param = <&usb_ss_tune>;
+
+	vdd_ldo5-supply = <&l5_reg>;
+	vdd_ldo7-supply = <&l7_reg>;
+	vdd_ldo20-supply = <&l20_reg>;
+	vdd_ldo16s-supply = <&s_l16_reg>;
+};

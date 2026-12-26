@@ -10,10 +10,10 @@
 
 #include <dt-bindings/camera/exynos_is_dt.h>
 
-#include "module_gn3.dtsi"
-#include "module_2la.dtsi"
-#include "module_3k1.dtsi"
-#include "module_imx374.dtsi"
+#include "../../camera/module_gn3.dtsi"
+#include "../../camera/module_2la.dtsi"
+#include "../../camera/module_3k1.dtsi"
+#include "../../camera/module_imx374.dtsi"
 
 / {
 	fragment@camera {
@@ -29,7 +29,7 @@
 				id = <0 2>;
 				status = "okay";
 
-				torch-gpio = <&gpc4 0 0x1>;
+				torch-gpio = <&gpc4 0 1>;
 			};
 
 			/* OIS_MCU */
@@ -42,7 +42,7 @@
 					<0x0 0x11DE0000 0x10000>,	/* SPI: USI06_USI */
 					<0x0 0x11C30000 0x1000>;	/* PERI setting */
 				reg-names = "core", "i2c", "spi", "peri";
-				interrupts = <0 INTREQ__OIS_MCU_CSIS IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__OIS_MCU_CSIS IRQ_TYPE_LEVEL_HIGH 0>;
 				id = <0 2>;
 				status = "okay";
 				mcu_ctrl_actuator = <0 1>;
@@ -65,8 +65,9 @@
 				csi_ch = <2>;
 				status = "okay";
 				use_cphy = <1>;
+				scramble = <1>;
 
-				interrupts = <0 INTREQ__CSIS2 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__CSIS2 IRQ_TYPE_LEVEL_HIGH 0>;
 				phys = <&mipi_phy_csis2_m0s4s4s4s4s4s4_s22 0>;
 				phy_setfile = <&cphy_gn3_setfile>;
 				phy_tune_default_mode = "4080 3060 60";
@@ -85,7 +86,7 @@
 				status = "okay";
 				use_cphy = <0>;
 
-				interrupts = <0 INTREQ__CSIS0 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__CSIS0 IRQ_TYPE_LEVEL_HIGH 0>;
 				phys = <&mipi_phy_csis0_m0s4s4s4s4s4s4_s22 0>;
 			};
 
@@ -102,7 +103,7 @@
 				status = "okay";
 				use_cphy = <0>;
 
-				interrupts = <0 INTREQ__CSIS3 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__CSIS3 IRQ_TYPE_LEVEL_HIGH 0>;
 				phys = <&mipi_phy_csis3_m0s4s4s4s4s4s4_s22 0>;
 			};
 
@@ -128,7 +129,7 @@
 				status = "okay";
 				use_cphy = <1>;
 
-				interrupts = <0 INTREQ__CSIS1 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <0 INTREQ__CSIS1 IRQ_TYPE_LEVEL_HIGH 0>;
 				phys = <&mipi_phy_csis1_m0s4s4s4s4s4s4_s22 0>;
 				phy_setfile = <&cphy_2la_setfile>;
 				phy_tune_default_mode = "2016 1134 120";
@@ -336,11 +337,11 @@
 
 		/* Dual cal slave 0 - Tele */
 		rom_dualcal_slave0_start_addr = <0x2E10>;
-		rom_dualcal_slave0_size = <0x080C>; /* 2060 */
+		rom_dualcal_slave0_size = <2060>; /* 2060 */
 		/* x y z sx sy */
 		/* range max_err avg_err dll_version prj_name */
-		rom_dualcal_slave1_tilt_list = <0x2EC8 0x2ECC 0x2ED0 0x2EEC 0x2EF0
-						0x30E2 0x30E6 0x30EA 0x3104 0x30EF>;
+		rom_dualcal_slave1_tilt_list = <11976 11980 11984 12012 12016
+						12514 12518 12522 12548 12527>;
 
 		/* sensor ois - xgg ygg xcoef ycoef xsupper ysupper calmark */
 		/* sensor2 ois - xgg ygg xcoef ycoef xsupper ysupper calmark */
@@ -370,7 +371,7 @@
 		reg = <0x10>; /* 1 bit right shift */
 		id = <1>; /* matching is_sensor id */
 		setfile = "default";
-		rev_reg = <0x0A1E 1 0x40>;
+		rev_reg = <2590 1 64>;
 		vendor_use_adaptive_mipi;
 	};
 };
@@ -395,7 +396,7 @@
 		reg = <0x10>; /* 1 bit right shift */
 		id = <0>; /* matching is_sensor id */
 		setfile = "default";
-		rev_reg = <0x0002 2 0xA301>;
+		rev_reg = <2 2 49152>;
 		vendor_use_adaptive_mipi;
 	};
 };
@@ -420,7 +421,7 @@
 		reg = <0x2D>; /* 1 bit right shift */
 		id = <2>; /* matching is_sensor id */
 		setfile = "setA";
-		rev_reg = <0x0002 2 0xA000>;
+		rev_reg = <2 2 40960>;
 		vendor_use_adaptive_mipi;
 	};
 };
@@ -532,6 +533,10 @@
 		vendor_product_id = <0xF3 0x0E>;
 		vendor_first_pos = <960>;  /* 12bits */
 		vendor_first_delay = <2000>;
+		vendor_use_sleep_mode;
+		vendor_use_standby_mode;
+		vendor_sleep_to_standby_delay = <3000>;
+		vendor_active_to_standby_delay = <300>;
 	};
 
 	front_eeprom@51 {
@@ -589,7 +594,7 @@
 		id = <4>; /* matching fimc_is_sensor id */
 		setfile = "setA";
 		status = "okay";
-		rev_reg = <0x0002 2 0xA202>;
+		rev_reg = <2 2 41474>;
 		vendor_use_adaptive_mipi;
 	};
 
@@ -629,23 +634,23 @@
 &i3c_2 {
 	s2mpb02_pmic@59 {
 		torch {
-			torch1-gpio = <&gpc4 0 0x1>;
+			torch1-gpio = <&gpc4 0 1>;
 
 			status = "okay";
 
 			leds1 {
 				ledname = "leds-sec1";
 				id = <0>;
-				brightness = <0xE>; /* adaptive Nx100+50 : 1450mA */
-				timeout = <0x7>; /* (N+1)x62.5 : 500ms */
+				brightness = <14>; /* adaptive Nx100+50 : 1450mA */
+				timeout = <7>; /* (N+1)x62.5 : 500ms */
 				torch_table_enable = <0>;
 			};
 
 			leds2 {
 				ledname = "torch-sec1";
 				id = <1>;
-				brightness = <0xE>; /* Nx20 = 280mA */
-				timeout = <0xF>;
+				brightness = <14>; /* Nx20 = 280mA */
+				timeout = <15>;
 				torch_table_enable = <1>;
 				torch_table = <3 5 5 6 6 8 8 8 10 10>;
 				/* 60mA 100mA 120mA 160mA 200mA */
@@ -865,7 +870,7 @@
 			rear_single_wide_video_fhd60_hf_cpu = CPU_CL12;
 
 			rear_single_wide_video_fhd60_supersteady_int_cam = <5>;
-			rear_single_wide_video_fhd60_supersteady_cam = <6>;
+			rear_single_wide_video_fhd60_supersteady_cam = <5>;
 			rear_single_wide_video_fhd60_supersteady_csis = <5>;
 			rear_single_wide_video_fhd60_supersteady_isp = <6>;
 			rear_single_wide_video_fhd60_supersteady_mif = <7>;
@@ -873,7 +878,7 @@
 			rear_single_wide_video_fhd60_supersteady_cpu = CPU_CL12;
 
 			rear_single_wide_video_fhd60_hf_supersteady_int_cam = <5>;
-			rear_single_wide_video_fhd60_hf_supersteady_cam = <6>;
+			rear_single_wide_video_fhd60_hf_supersteady_cam = <5>;
 			rear_single_wide_video_fhd60_hf_supersteady_csis = <5>;
 			rear_single_wide_video_fhd60_hf_supersteady_isp = <6>;
 			rear_single_wide_video_fhd60_hf_supersteady_mif = <7>;
@@ -939,7 +944,7 @@
 			rear_single_wide_video_fhd120_int_cam = <8>;
 			rear_single_wide_video_fhd120_cam = <5>;
 			rear_single_wide_video_fhd120_csis = <5>;
-			rear_single_wide_video_fhd120_isp = <7>;
+			rear_single_wide_video_fhd120_isp = <6>;
 			rear_single_wide_video_fhd120_mif = <5>;
 			rear_single_wide_video_fhd120_int = <4>;
 			rear_single_wide_video_fhd120_cpu = CPU_CL12;
@@ -966,7 +971,6 @@
 			rear_single_wide_ssm_isp = <5>;
 			rear_single_wide_ssm_mif = <3>;
 			rear_single_wide_ssm_int = <2>;
-			rear_single_wide_ssm_hpg = <6>;
 			rear_single_wide_ssm_cpu = CPU_CL12;
 
 			rear_single_wide_video_8k24_int_cam = <5>;
@@ -986,17 +990,17 @@
 			rear_single_wide_video_8k24_hf_cpu = CPU_CL0;
 
 			rear_single_wide_video_8k30_int_cam = <4>;
-			rear_single_wide_video_8k30_cam = <5>;
+			rear_single_wide_video_8k30_cam = <3>;
 			rear_single_wide_video_8k30_csis = <5>;
-			rear_single_wide_video_8k30_isp = <5>;
+			rear_single_wide_video_8k30_isp = <3>;
 			rear_single_wide_video_8k30_mif = <4>;
 			rear_single_wide_video_8k30_int = <2>;
 			rear_single_wide_video_8k30_cpu = CPU_CL0;
 
 			rear_single_wide_video_8k30_hf_int_cam = <4>;
-			rear_single_wide_video_8k30_hf_cam = <5>;
+			rear_single_wide_video_8k30_hf_cam = <4>;
 			rear_single_wide_video_8k30_hf_csis = <5>;
-			rear_single_wide_video_8k30_hf_isp = <6>;
+			rear_single_wide_video_8k30_hf_isp = <5>;
 			rear_single_wide_video_8k30_hf_mif = <5>;
 			rear_single_wide_video_8k30_hf_int = <2>;
 			rear_single_wide_video_8k30_hf_cpu = CPU_CL0;
@@ -1057,20 +1061,20 @@
 			rear_single_ultrawide_video_fhd60_int = <5>;
 			rear_single_ultrawide_video_fhd60_cpu = CPU_CL12;
 
-			rear_single_ultrawide_video_fhd60_supersteady_int_cam = <1>;
-			rear_single_ultrawide_video_fhd60_supersteady_cam = <1>;
-			rear_single_ultrawide_video_fhd60_supersteady_csis = <1>;
-			rear_single_ultrawide_video_fhd60_supersteady_isp = <1>;
-			rear_single_ultrawide_video_fhd60_supersteady_mif = <1>;
-			rear_single_ultrawide_video_fhd60_supersteady_int = <1>;
+			rear_single_ultrawide_video_fhd60_supersteady_int_cam = <5>;
+			rear_single_ultrawide_video_fhd60_supersteady_cam = <5>;
+			rear_single_ultrawide_video_fhd60_supersteady_csis = <5>;
+			rear_single_ultrawide_video_fhd60_supersteady_isp = <6>;
+			rear_single_ultrawide_video_fhd60_supersteady_mif = <7>;
+			rear_single_ultrawide_video_fhd60_supersteady_int = <5>;
 			rear_single_ultrawide_video_fhd60_supersteady_cpu = CPU_CL12;
 
-			rear_single_ultrawide_video_fhd60_hf_supersteady_int_cam = <1>;
-			rear_single_ultrawide_video_fhd60_hf_supersteady_cam = <1>;
-			rear_single_ultrawide_video_fhd60_hf_supersteady_csis = <1>;
-			rear_single_ultrawide_video_fhd60_hf_supersteady_isp = <1>;
-			rear_single_ultrawide_video_fhd60_hf_supersteady_mif = <1>;
-			rear_single_ultrawide_video_fhd60_hf_supersteady_int = <1>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_int_cam = <5>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_cam = <5>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_csis = <5>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_isp = <6>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_mif = <7>;
+			rear_single_ultrawide_video_fhd60_hf_supersteady_int = <5>;
 			rear_single_ultrawide_video_fhd60_hf_supersteady_cpu = CPU_CL12;
 
 			rear_single_ultrawide_video_uhd30_int_cam = <6>;
@@ -1095,7 +1099,6 @@
 			rear_single_ultrawide_ssm_isp = <1>;
 			rear_single_ultrawide_ssm_mif = <1>;
 			rear_single_ultrawide_ssm_int = <1>;
-			rear_single_ultrawide_ssm_hpg = <6>;
 			rear_single_ultrawide_ssm_cpu = CPU_CL12;
 
 			rear_single_ultrawide_capture_int_cam = <3>;
@@ -1440,7 +1443,6 @@
 			front_single_video_fhd120_isp = <7>;
 			front_single_video_fhd120_mif = <5>;
 			front_single_video_fhd120_int = <4>;
-			front_single_video_fhd120_hpg = <8>;
 			front_single_video_fhd120_cpu = CPU_CL12;
 
 			rear_single_wide_fastae_int_cam = <1>;
@@ -1612,9 +1614,9 @@
 
 		lane {
 			0  = <0x0004 0 32 0x00003D40 IDX_FIX_VAL 3>; /* SD_GNR_CON1 */
-			1  = <0x0008 0 32 0x00000011 IDX_FIX_VAL 3>; /* SD_ANA_CON0 */
-			2  = <0x000C 0 32 0x00009321 IDX_FIX_VAL 3>; /* SD_ANA_CON1 */
-			3  = <0x0010 0 32 0x00000003 IDX_FIX_VAL 3>; /* SD_ANA_CON2 */
+			1  = <0x0008 0 32 0x00000077 IDX_FIX_VAL 3>; /* SD_ANA_CON0 */
+			2  = <0x000C 0 32 0x00009F41 IDX_FIX_VAL 3>; /* SD_ANA_CON1 */
+			3  = <0x0010 0 32 0x00000005 IDX_FIX_VAL 3>; /* SD_ANA_CON2 */
 			4  = <0x0014 0 32 0x00008600 IDX_FIX_VAL 3>; /* SD_ANA_CON3 */
 			5  = <0x0018 0 32 0x00004040 IDX_FIX_VAL 3>; /* SD_ANA_CON4 */
 			6  = <0x001C 0 32 0x00002200 IDX_FIX_VAL 3>; /* SD_ANA_CON5 */

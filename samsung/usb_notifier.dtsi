@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG usb_notifier device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			usb_notifier {
+				compatible = "samsung,usb-notifier";
+				udc = <&udc>;
+				status = "okay";
+				usb-ldocontrol = <6>; /* s5e9925 */
+				disable_host_wakelock;
+			};
+		};
+	};
+};

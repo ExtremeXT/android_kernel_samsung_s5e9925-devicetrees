@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	sec_mst: sec-mst {
+		compatible = "sec-mst";
+		sec-mst,mst-pwr-gpio = <&s2mps26_gpio>, <8 0>;
+#if (defined(R0S_HW_REV) && R0S_HW_REV == 19) || (defined(G0S_HW_REV) && G0S_HW_REV == 19)
+		pinctrl-names = "default";
+		pinctrl-0 = <&mst_pwr_en>;
+#else
+		sec-mst,mst-support-gpio = <&gpc1>, <0 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mst_pwr_en>, <&mst_support_gpio>;
+#endif
+	};
+};
+
+#if !((defined(R0S_HW_REV) && R0S_HW_REV == 19) || (defined(G0S_HW_REV) && G0S_HW_REV == 19))
+&pinctrl_5 {
+	mst_support_gpio: sec-mst,mst-support-gpio {
+		samsung,pins = "gpc1-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <0>;
+	};
+};
+#endif

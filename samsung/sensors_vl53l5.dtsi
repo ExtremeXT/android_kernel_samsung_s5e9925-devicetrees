@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_5 {
+	range_spi: range-spi {
+		samsung,pins = "gpp4-0", "gpp4-1", "gpp4-2";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <4>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+
+	range_spi_cs: range-spi-cs {
+		samsung,pins = "gpp4-3";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <4>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+
+	range_spi_off: range-spi-off {
+		samsung,pins = "gpp4-0", "gpp4-1", "gpp4-2", "gpp4-3";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <0>;
+		samsung,pin-val = <0>;
+	};
+};
+
+&pinctrl_0 {
+	range_int: range-int {
+		samsung,pins = "gpa2-5";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&spi_4 {
+	status = "okay";
+	pinctrl-names = "default", "vddoff";
+	pinctrl-0 = <&range_spi>, <&range_spi_cs>;
+	pinctrl-1 = <&range_spi_off>;
+	spi-cpha;
+	spi-cpol;
+
+	vl53l5@0 {
+		compatible = "vl53l5";
+		spi-max-frequency = <20000000>;
+		reg = <0x00>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&range_int>;
+		interrupts = <5 0 0>;
+		interrupt-parent = <&gpa2>;
+		stm,interrupt = <&gpa2>, <5 0>;
+		stm,firmware_name = "b0_vl53l5.bin";
+		stm,genshape_name = "b0_00_generic_xtalk_shape.bin";
+		stm,io_vdd = "VDD_LAF_IO";
+		stm,a_vdd = "VDD_LAF_VDD";
+		stm,fac_rotation_mode = <1>;
+		stm,rotation_mode = <0>;
+		stm,spi_node = <&spi_4>;
+		stm,asz_position = <0x410090df 0x14151c1d 0x4100d4df 219026710 0x410018e0 0x1d1e2526 0x41005ce0 0x1d1e1d1e>;
+		spi-cpha;
+		spi-cpol;
+
+		controller-data {
+			samsung,spi-chip-select-mode = <0>;
+			samsung,spi-feedback-delay = <0>;
+		};
+	};
+};

@@ -58,10 +58,16 @@
 			};
 
 			s6e3fac: s6e3fac_ddi {
-				id = <0x001083>;
+				id = <4227>;
 				mode = <2>;
 				resolution = <1080 2340>;
+#if defined(R0S_HW_REV)
+				size = <64 140>;
+#elif defined(G0S_HW_REV)
+				size = <70 151>;
+#else
 				size = <70 155>;
+#endif
 				timing,refresh = <60>;
 				timing,h-porch = <2 2 2>;
 				timing,v-porch = <15 8 1>;

@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 USB PHY tuning device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			usb_hs_tune: hs_tune_phy {
+				status = "disabled";
+				hs_tune_cnt = <12>;
+				/* value = <device host> */
+				/* 0xffffffff means using default value */
+				hs_tune1 {
+					tune_name = "tx_fsls_slew_rate";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune2 {
+					tune_name = "tx_fsls_vref_tune";
+					tune_value = <0 0>;
+				};
+
+				hs_tune3 {
+					tune_name = "tx_fsls_vreg_bypass";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune4 {
+					tune_name = "tx_hs_vref_tune";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune5 {
+					tune_name = "tx_hs_xv";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune6 {
+					tune_name = "tx_preemp";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune7 {
+					tune_name = "tx_res";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune8 {
+					tune_name = "tx_rise";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune9 {
+					tune_name = "rx_eq_ctle";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune10 {
+					tune_name = "rx_hs_term_en";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune11 {
+					tune_name = "rx_hs_tune";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				hs_tune12 {
+					tune_name = "reg_direct";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+			};
+
+			usb_ss_tune: ss_tune {
+				status = "disabled";
+				ss_tune_cnt = <12>;
+				/* value = <device host> */
+				/* 0xffffffff means using default value */
+				ss_tune1 {
+					tune_name = "tx_eq_pre_g1";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune2 {
+					tune_name = "tx_eq_pre_g2";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune3 {
+					tune_name = "tx_eq_post_g1";
+					tune_value = <0xc 0xc>;
+				};
+
+				ss_tune4 {
+					tune_name = "tx_eq_post_g2";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune5 {
+					tune_name = "tx_eq_main_g1";
+					tune_value = <0x32 0x32>;
+				};
+
+				ss_tune6 {
+					tune_name = "tx_eq_main_g2";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune7 {
+					tune_name = "tx_vswing_lvl";
+					tune_value = <0x7 0x7>;
+				};
+
+				ss_tune8 {
+					tune_name = "rx_eq_att_lvl";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune9 {
+					tune_name = "rx_eq_afe_gain";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune10 {
+					tune_name = "rx_eq_ctle_boost";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune11 {
+					tune_name = "rx_term_ctrl";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+
+				ss_tune12 {
+					tune_name = "tx_term_ctrl";
+					tune_value = <0xffffffff 0xffffffff>;
+				};
+			};
+		};
+	};
+};

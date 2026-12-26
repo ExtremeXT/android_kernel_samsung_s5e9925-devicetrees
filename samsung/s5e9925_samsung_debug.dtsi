@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@sec_debug {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug {
+				compatible = "samsung,sec_debug";
+				status = "okay";
+				memory-region = <&sec_debug_next>;
+				bdev_path = "/dev/block/by-name/debug";
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_built {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_built {
+				compatible = "samsung,sec_debug_built";
+				status = "okay";
+				memory-region = <&sec_debug_next>;
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_test {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_test_device {
+				compatible = "samsung,sec_debug_test";
+				status = "okay";
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_reset_reason {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_reset_reason {
+				compatible = "samsung,sec_debug_reset_reason";
+				power_off_src = "OVP", "OI", "LDO_OI", "RSV3", "RSV4", "RSV5", "RSV6", "RSV7", "SUB_OFF", "TSD", "TIMEOUT", "LDO_SYS_OK", "PWRHOLD", "WTSR_TOUT", "SMPL_TOUT", "UVLOB";
+				power_on_src = "RSV0", "RSV1", "RSV2", "RSV3", "INST_JIGON", "RSV5", "RSV6", "RSV7", "PWRON", "JIGONB", "ACOKB", "MRST", "ALARM1/2", "INST_ACOK", "SMPL", "WTSR";
+			};
+		};
+	};
+};
+
+&reserved_memory {
+	sec_debug_next: sec_debug_next {
+		reg = <0x00 0x91200000 0x200000>;
+		no-map;
+	};
+};

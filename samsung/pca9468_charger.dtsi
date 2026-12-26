@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&hsi2c_24 {
+	status = "okay";
+
+	pca9468_charger: pca9468@57 {
+		compatible = "nxp,pca9468";
+		reg = <0x57>;
+		pca9468,input-current-limit = <2550000>;
+		pca9468,charging-current = <6000000>;
+		pca9468,input-itopoff = <400000>;
+		pca9468,sense-resistance = <0>;
+		pca9468,switching-frequency = <3>;
+		pca9468,ntc-threshold = <0>;
+		pca9468,ta-mode = <1>;
+		pca9468,ta-max-vol = <10500000>;
+	};
+};

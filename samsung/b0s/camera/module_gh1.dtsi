@@ -126,6 +126,14 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { votf = <0>; };
 					};
+					mode2_remosaic_cal {
+						common = <3968 2232 30 0 2 CSI_DATA_LANES_3 1299 CSI_MODE_VC_ONLY LRTE_ENABLE PD_MSPD_TAIL EX_REMOSAIC_CAL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 3968 2232 	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3968 2232>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 496 2192	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 496 2192>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
 					mode3 {/* D4	19.2Mhz_3968x2232_1517Msps_60FPS MIPI lane: 4, MIPI data rate(Mbps/lane): 1516.7, MIPI Mclk(Mhz): 19.2 */
 						common = <3968 2232 60 0 3 CSI_DATA_LANES_3 1517 CSI_MODE_VC_ONLY LRTE_ENABLE PD_MSPD_TAIL>;
 						vc0 = </* in */ 0 HW_FORMAT_RAW10 3968 2232	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3968 2232>;
@@ -156,7 +164,7 @@
 						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 496 552	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 496 552>;
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
-						option { votf = <0>; vvalid_time = <5303>; };
+						option { votf = <0>; vvalid_time = <5303>; req_vvalid_time = <12000>; };
 					};
 					mode7 {/* D9	19.2Mhz_2944x2208_1395Msps_30FPS MIPI lane: 4, MIPI data rate(Mbps/lane): 1395.1, MIPI Mclk(Mhz): 19.2 */
 						common = <2944 2208 30 0 7 CSI_DATA_LANES_3 1395 CSI_MODE_VC_ONLY LRTE_ENABLE PD_MSPD_TAIL>;
@@ -230,23 +238,47 @@
 						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
 						option { votf = <0>; };
 					};
+					mode16 {
+						common = <1616 912 30 0 17 CSI_DATA_LANES_3 1299 CSI_MODE_VC_ONLY LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 1616 912	/* out */ HW_FORMAT_RAW10 VC_NOTHING 1616 912>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 404 456	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 404 456>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
+					mode17 {
+						common = <3648 2052 30 0 18 CSI_DATA_LANES_3 1299 CSI_MODE_VC_ONLY LRTE_ENABLE PD_MSPD_TAIL>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 3648 2052	/* out */ HW_FORMAT_RAW10 VC_NOTHING 3648 2052>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_RAW10_POTF 456 2048	/* out */ HW_FORMAT_RAW10_POTF VC_TAILPDAF 456 2048>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
+					mode18 {
+						common = <7936 4464 15 0 19 CSI_DATA_LANES_3 1299 CSI_MODE_VC_ONLY LRTE_ENABLE PD_NONE EX_NONE>;
+						vc0 = </* in */ 0 HW_FORMAT_RAW10 7936 4464	/* out */ HW_FORMAT_RAW10 VC_NOTHING 7936 4464>;
+						vc1 = </* in */ 2 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc2 = </* in */ 1 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						vc3 = </* in */ 3 HW_FORMAT_UNKNOWN 0 0	/* out */ HW_FORMAT_UNKNOWN VC_NOTHING 0 0>;
+						option { votf = <0>; };
+					};
 				};
 
 				power_seq {
 					use = <1>;
-					gpio_mclk = <&gpg1 0 0x1>;
+					gpio_mclk = <&gpg1 0 1>;
 					scenario_normal_on {
 						sensor_scenario = <SENSOR_SCENARIO_NORMAL>;
 						gpio_scenario = <GPIO_SCENARIO_ON>;
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value dealy voltage>; gpio = <gpx# # 0x1>; */
-						10 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
+						10 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; actuator_i2c_delay = <10000>; };
 						20 { pname = "VDDA_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
 						30 { pname = "VDDIO_1.8V_COMMON"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN0 1>; };
 						40 { pname = "VDDD_1.0V_VT"; pin = <PIN_REGULATOR 1 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 10>; gpio = <&gpg0 1 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 10>; gpio = <&gpg0 1 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 3000>; };
 					};
@@ -261,7 +293,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 0>; };
 						70 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 0 0>; };
 						80 { pname = "VDDD_1.0V_VT"; pin = <PIN_REGULATOR 0 0>; };
@@ -275,12 +307,12 @@
 
 						/* A start node number should be over the 10 for reserved number 0~9. */
 						/* pname = "name"; pin = <act value dealy voltage>; gpio = <gpx# # 0x1>; */
-						10 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
+						10 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; actuator_i2c_delay = <10000>; };
 						20 { pname = "VDDA_2.8V_VT"; pin = <PIN_REGULATOR 1 0>; };
 						30 { pname = "VDDIO_1.8V_COMMON"; pin = <PIN_REGULATOR 1 0>; share = <SRT_ACQUIRE SHARED_PIN0 1>; };
 						40 { pname = "VDDD_1.0V_VT"; pin = <PIN_REGULATOR 1 1>; };
 						50 { pname = "on_i2c"; pin = <PIN_I2C 1 0>; };
-						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 10>; gpio = <&gpg0 1 0x1>; };
+						60 { pname = "rst_high"; pin = <PIN_OUTPUT 1 10>; gpio = <&gpg0 1 1>; };
 						70 { pname = "pin"; pin = <PIN_FUNCTION 2 0>; };
 						80 { pname = "MCLK"; pin = <PIN_MCLK 1 3000>; };
 					};
@@ -295,7 +327,7 @@
 						20 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
 						30 { pname = "pin"; pin = <PIN_FUNCTION 1 0>; };
 						40 { pname = "pin"; pin = <PIN_FUNCTION 0 0>; };
-						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 0x1>; };
+						50 { pname = "rst_low"; pin = <PIN_OUTPUT 0 0>; gpio = <&gpg0 1 1>; };
 						60 { pname = "off_i2c"; pin = <PIN_I2C 0 0>; };
 						70 { pname = "VDDAF_2.8V_VT"; pin = <PIN_REGULATOR 0 0>; };
 						80 { pname = "VDDD_1.0V_VT"; pin = <PIN_REGULATOR 0 0>; };

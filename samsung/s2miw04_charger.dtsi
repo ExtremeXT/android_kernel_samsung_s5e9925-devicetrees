@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+	lsi_irq_default: lsi_int_default {
+		samsung,pins = "gpa3-7";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&pinctrl_0 {
+	lsi_det_default: lsi_det_default {
+		samsung,pins = "gpa1-5";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+	};
+};
+
+&hsi2c_32 {
+	#address-cells = <0x01>;
+	#size-cells = <0>;
+	status = "okay";
+	clock-frequency = <100000>;
+
+	s2miw04_charger: s2miw04-charger@3b {
+		compatible = "lsi,s2miw04-charger";
+		reg = <0x3b>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&lsi_irq_default>, <&lsi_det_default>, <&lsi_en_default>;
+		battery,wpc_int = <&gpa3>, <7 1>;
+		battery,wpc_det = <&gpa1>, <5 0>;
+		battery,wpc_en = <&s2mps26_gpio>, <12 0>;
+		battery,charger_name = "max77705-charger";
+		battery,fuelgauge_name = "max77705-fuelgauge";
+		battery,wireless_charger_name = "s2miw04-charger";
+		battery,wc_cover_rpp = <68>;
+		battery,phone_fod_threshold = <59>;
+		battery,wireless20_vout_list = <9 9 9 9 9>;
+		battery,wireless20_vrect_list = <10 11 11 11 11>;
+		battery,wireless20_max_power_list = <2 3 3 3 3>;
+		battery,oc_fod1 = <1100>;
+
+		fod_list {
+			count = <1>;
+
+			pad_0x00 {
+				flag = <0x121>;
+				cc = <6 170 6 170 6 170 6 153 6 153 6 153 12 133 12 133 8 158 8 158>;
+				full = <255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255>;
+			};
+		};
+	};
+};
+
+&hsi2c_32 {
+	samsung,stop-after-trans;
+	samsung,stand-mode;
+
+	s2miw04_charger_lsi: s2miw04-charger@5b {
+		compatible = "lsi,s2miw04-charger";
+		reg = <0x5b>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&lsi_irq_default>, <&lsi_det_default>, <&lsi_en_default>;
+		battery,wpc_int = <&gpa3>, <7 1>;
+		battery,wpc_det = <&gpa1>, <5 0>;
+		battery,wpc_en = <&s2mps26_gpio>, <12 0>;
+		battery,charger_name = "max77705-charger";
+		battery,fuelgauge_name = "max77705-fuelgauge";
+		battery,wireless_charger_name = "s2miw04-charger";
+		battery,wc_cover_rpp = <68>;
+		battery,phone_fod_threshold = <59>;
+		battery,wireless20_vout_list = <7 9 9 9 9>;
+		battery,wireless20_vrect_list = <10 11 11 11 11>;
+		battery,wireless20_max_power_list = <2 3 3 3 3>;
+		battery,oc_fod1 = <1100>;
+#if defined(R0S_HW_REV) || defined(G0S_HW_REV)
+		battery,phone_fod_thresh1 = <3500>;
+		battery,buds_fod_thresh1 = <3500>;
+#else
+		battery,phone_fod_thresh1 = <4000>;
+		battery,buds_fod_thresh1 = <4000>;
+#endif
+		battery,wpc_vout_ctrl_full = <13>;
+		battery,tx_gear_min_op_freq_delay = <4000>;
+		battery,mis_align_guide;
+		battery,mis_align_target_vout = <5000>;
+#if defined(R0S_HW_REV)
+		battery,ping_freq = <1480>;
+#endif
+
+		fod_list {
+			count = <1>;
+
+			pad_0x00 {
+				flag = <0x111>;
+#if defined(R0S_HW_REV)
+				cc = <50 187 32 143 25 143 12 143 10 146 10 150 9 153 9 156 10 154 10 156>;
+				cv = <50 187 32 163 25 163 12 163 10 166 10 170 9 173 9 176 10 174 10 176>;
+#elif defined(G0S_HW_REV)
+				cc = <11 206 11 166 11 163 17 154 17 130 17 126 17 125 17 125 17 125 17 125>;
+				cv = <11 206 11 186 11 183 17 174 17 150 17 146 17 145 17 145 17 145 17 145>;
+#else
+				cc = <11 214 11 166 11 166 11 150 11 150 11 150 11 150 12 151 12 153 12 154>;
+				cv = <11 214 11 186 11 186 11 170 11 170 11 170 11 170 12 171 12 173 12 174>;
+#endif
+				full = <51 255 51 255 51 255 51 255 51 255 51 255 51 255 51 255 51 255 51 255>;
+			};
+		};
+
+		iec_data {
+			reg_56 = <46>;
+			reg_57 = <30>;
+			reg_5B = <200>;
+			reg_84 = <90>;
+			reg_85 = <27>;
+			reg_86 = <9>;
+			reg_87 = <12>;
+#if defined(R0S_HW_REV)
+			reg_88 = <182>;
+			reg_89 = <50>;
+			reg_8A = <110>;
+			reg_8B = <95>;
+			reg_800 = <45>;
+			reg_801 = <60>;
+			reg_802 = <130>;
+			reg_803 = <66>;
+			reg_804 = <20>;
+			reg_805 = <7>;
+#elif defined(G0S_HW_REV)
+			reg_88 = <198>;
+			reg_89 = <50>;
+			reg_8A = <110>;
+			reg_8B = <95>;
+			reg_800 = <50>;
+			reg_801 = <60>;
+			reg_802 = <130>;
+			reg_803 = <62>;
+			reg_804 = <25>;
+			reg_805 = <7>;
+#else
+			reg_88 = <166>;
+			reg_89 = <60>;
+			reg_8A = <110>;
+			reg_8B = <95>;
+			reg_800 = <40>;
+			reg_801 = <70>;
+			reg_802 = <130>;
+			reg_803 = <88>;
+			reg_804 = <30>;
+			reg_805 = <15>;
+#endif
+		};
+	};
+};

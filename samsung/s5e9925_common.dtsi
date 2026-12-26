@@ -13,7 +13,6 @@
  * published by the Free Software Foundation.
  */
 
-
 / {
 	fragment@model {
 		target-path = "/";
@@ -30,7 +29,6 @@
 				sec,gpio-label = "reloc_gpio";
 				sec,reloc-base = <0>;
 			};
-
 		}; /* end of __overlay__ */
 	}; /* end of fragment */
 }; /* end of root */
@@ -48,7 +46,7 @@
 	sec,wb-down-threshold-block = <1536>;
 	sec,wb-down-threshold-rqs = <25>;
 
-	sec,wb-disable-threshold-lt = <7>;
+	sec,wb-disable-threshold-lt = <9>;
 
 	sec,wb-on-delay-ms = <92>;
 	sec,wb-off-delay-ms = <4500>;
@@ -61,5 +59,5 @@
 };
 
 &ssp {
-        vdd_se-supply = <&l24_reg>;
+	vdd_se-supply = <&l24_reg>;
 };

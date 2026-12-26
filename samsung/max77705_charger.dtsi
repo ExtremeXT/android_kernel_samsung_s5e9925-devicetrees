@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	max77705_charger: max77705-charger {
+		charger,fac_vsys = <3800>;
+		charger,enable_sysovlo_irq;
+		charger,fsw = <0>;
+	};
+};

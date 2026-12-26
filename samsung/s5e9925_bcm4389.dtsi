@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG S5E9925 Broadcom BCM4389 WLAN/BT device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			bluetooth {
+				compatible = "samsung,bcm43xx";
+				gpios = <&s2mps26_gpio 17 GPIO_ACTIVE_HIGH /* BT_EN */
+					 &s2mps26_gpio 13 GPIO_ACTIVE_HIGH /* BT_WAKE */
+					 &gpa0 3 GPIO_ACTIVE_HIGH /* BT_HOST_WAKE */>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&bt_en &bt_btwake &bt_hostwake>;
+				status = "okay";
+			};
+
+			wlan {
+				compatible = "samsung,brcm-wlan";
+				gpios = <&s2mps26_gpio 18 GPIO_ACTIVE_HIGH /* WLAN_EN */
+					 &gpa0 2 GPIO_ACTIVE_HIGH /* WLAN HOST WAKE GPIO_0 */>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&wlan_en &wlan_host_wake>;
+				status = "okay";
+			};
+		};
+	};
+};

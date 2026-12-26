@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SAMSUNG sec_reboot device tree source
+ *
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			sec-reboot {
+				compatible = "samsung,sec-reboot";
+				samsung,syscon-phandle = <&pmu_system_controller>;
+				shutdown-offset = <0x030C>; /* PS_HOLD_CONTROL */
+				shutdown-trigger = <256>; /* PS_HOLD_DATA_BIT */
+				magic-inform = <0x0808>; /* INFORM2 */
+				panic-inform = <0x080C>; /* INFORM3 */
+			};
+		};
+	};
+};

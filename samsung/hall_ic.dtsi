@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	hall_ic: hall_ic {
+		status = "okay";
+		compatible = "hall_ic";
+		pinctrl-names = "default";
+		pinctrl-0 = <&hall_irq>, <&certify_hall_irq>;
+
+		hall: hall {
+			event = <21>;
+			gpios = <&gpa1>, <3 1>;
+		};
+
+		certify_hall: certify_hall {
+			event = <27>;
+			gpios = <&gpa1>, <1 1>;
+		};
+	};
+};
+
+&pinctrl_0 {
+	hall_irq: hall_irq {
+		samsung,pins = "gpa1-3";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&pinctrl_0 {
+	certify_hall_irq: certify_hall_irq {
+		samsung,pins = "gpa1-1";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0>;
+	};
+};

@@ -12,8 +12,8 @@
 #include "s5e9925-r0s_common.dtsi"
 #include "s5e9925-r0s_pm_19.dtsi"
 #include "camera/s5e9925-r0s_camera_19.dtsi"
-#include "s5e9925-r0s_wlan.dtsi"
-#include "s5e9925-r0s_bluetooth_evt1.dtsi"
+#include "../s5e9925_wlan_qca6490.dtsi"
+#include "../s5e9925_bt_qca6490.dtsi"
 
 /* ----------------------------------------------------------------------------
  * Configurations for GPIOs without Device Driver

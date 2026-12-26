@@ -1,0 +1,400 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&smd {
+	sec_battery: battery {
+		battery,fgsrc_switch_name = "max77705-charger";
+		battery,otg_name = "max77705-otg";
+		status = "okay";
+		compatible = "samsung,sec-battery";
+		battery,vendor = "Battery";
+		battery,charger_name = "sec-direct-charger";
+		battery,fuelgauge_name = "max77705-fuelgauge";
+		battery,technology = <2>;
+		battery,chip_vendor = "LSI";
+		battery,batt_data_version = <3>;
+		battery,adc_check_count = <5>;
+		battery,temp_check_type = <2>;
+		battery,usb_temp_check_type = <2>;
+		battery,chg_temp_check_type = <2>;
+		battery,wpc_temp_check_type = <2>;
+		battery,lrp_temp_check_type = <2>;
+		battery,thermal_source = <2>;
+		battery,usb_thermal_source = <2>;
+		battery,chg_thermal_source = <2>;
+		battery,wpc_thermal_source = <2>;
+		battery,inbat_ocv_type = <0>;
+		battery,polling_time = <10 30 30 30 3600>;
+		battery,cable_check_type = <4>;
+		battery,cable_source_type = <1>;
+		battery,polling_type = <1>;
+		battery,monitor_initial_count = <0>;
+		battery,battery_check_type = <0>;
+		battery,ovp_uvlo_check_type = <3>;
+		battery,temp_check_count = <1>;
+		battery,overheatlimit_threshold = <700>;
+		battery,overheatlimit_recovery = <680>;
+		battery,wire_warm_overheat_thresh = <500>;
+		battery,wire_normal_warm_thresh = <420>;
+		battery,wire_cool1_normal_thresh = <180>;
+		battery,wire_cool2_cool1_thresh = <150>;
+		battery,wire_cool3_cool2_thresh = <50>;
+		battery,wire_cold_cool3_thresh = <0>;
+		battery,wireless_warm_overheat_thresh = <500>;
+		battery,wireless_normal_warm_thresh = <420>;
+		battery,wireless_cool1_normal_thresh = <180>;
+		battery,wireless_cool2_cool1_thresh = <150>;
+		battery,wireless_cool3_cool2_thresh = <50>;
+		battery,wireless_cold_cool3_thresh = <0>;
+		battery,tx_high_threshold = <500>;
+		battery,tx_high_recovery = <450>;
+		battery,tx_low_threshold = <0>;
+		battery,tx_low_recovery = <50>;
+#if defined(R0S_HW_REV)
+		battery,wire_warm_current = <1290>;
+		battery,wire_cool1_current = <2580>;
+		battery,wire_cool2_current = <860>;
+		battery,wire_cool3_current = <350>;
+		battery,wireless_warm_current = <860>;
+		battery,wireless_cool1_current = <2550>;
+		battery,wireless_cool2_current = <860>;
+		battery,wireless_cool3_current = <350>;
+#elif defined(G0S_HW_REV)
+		battery,wire_warm_current = <1550>;
+		battery,wire_cool1_current = <3100>;
+		battery,wire_cool2_current = <1000>;
+		battery,wire_cool3_current = <400>;
+		battery,wireless_warm_current = <1000>;
+		battery,wireless_cool1_current = <3100>;
+		battery,wireless_cool2_current = <1000>;
+		battery,wireless_cool3_current = <400>;
+#else
+		battery,wire_warm_current = <1740>;
+		battery,wire_cool1_current = <3150>;
+		battery,wire_cool2_current = <1160>;
+		battery,wire_cool3_current = <480>;
+		battery,wireless_warm_current = <1160>;
+		battery,wireless_cool1_current = <3150>;
+		battery,wireless_cool2_current = <1160>;
+		battery,wireless_cool3_current = <480>;
+#endif
+		battery,full_check_type = <2>;
+		battery,full_check_type_2nd = <2>;
+		battery,full_check_count = <1>;
+		battery,chg_gpio_full_check = <0>;
+		battery,chg_polarity_full_check = <1>;
+		battery,chg_high_temp = <480>;
+		battery,chg_high_temp_recovery = <460>;
+		battery,chg_input_limit_current = <1000>;
+		battery,chg_charging_limit_current = <1900>;
+#if defined(R0S_HW_REV)
+		battery,dchg_high_temp = <1000 1000 560 560>;
+		battery,dchg_high_temp_recovery = <1000 1000 500 500>;
+		battery,dchg_high_batt_temp = <1000 1000 1000 400>;
+		battery,dchg_high_batt_temp_recovery = <1000 1000 1000 390>;
+#else
+		battery,dchg_high_temp = <600 600 560 560>;
+		battery,dchg_high_temp_recovery = <540 540 500 500>;
+		battery,dchg_high_batt_temp = <1000 410 1000 400>;
+		battery,dchg_high_batt_temp_recovery = <1000 400 1000 390>;
+#endif
+		battery,dchg_input_limit_current = <1000>;
+		battery,dchg_charging_limit_current = <2000>;
+		battery,wpc_temp_control_source = <1>;
+		battery,wpc_high_temp = <410>;
+		battery,wpc_high_temp_recovery = <370>;
+		battery,wpc_input_limit_current = <800>;
+#if defined(R0S_HW_REV)
+		battery,wpc_charging_limit_current = <2550>;
+#else
+		battery,wpc_charging_limit_current = <3150>;
+#endif
+		battery,wpc_temp_lcd_on_control_source = <1>;
+		battery,wpc_lcd_on_input_limit_current = <800>;
+		battery,wpc_store_high_temp = <360>;
+		battery,wpc_store_high_temp_recovery = <340>;
+		battery,wpc_store_charging_limit_current = <400>;
+		battery,wpc_store_lcd_on_high_temp = <360>;
+		battery,wpc_store_lcd_on_high_temp_rec = <300>;
+		battery,wpc_store_lcd_on_charging_limit_current = <400>;
+		battery,charging_limit_by_tx_check = <1>;
+		battery,charging_limit_current_by_tx = <1200>;
+		battery,sleep_mode_limit_current = <800>;
+		battery,wc_full_input_limit_current = <100>;
+		battery,ta_alert_wa;
+		battery,mix_high_temp = <420>;
+		battery,mix_high_chg_temp = <500>;
+		battery,mix_high_temp_recovery = <390>;
+		battery,full_condition_type = <9>;
+		battery,full_condition_soc = <93>;
+#if defined(R0S_HW_REV)
+		battery,full_condition_vcell = <4370>;
+#else
+		battery,full_condition_vcell = <4350>;
+#endif
+		battery,recharge_check_count = <1>;
+		battery,recharge_condition_type = <4>;
+		battery,recharge_condition_soc = <98>;
+#if defined(R0S_HW_REV)
+		battery,recharge_condition_vcell = <4350>;
+		battery,charging_reset_time = <0>;
+		battery,chg_float_voltage = <4420>;
+#else
+		battery,recharge_condition_vcell = <4330>;
+		battery,charging_reset_time = <0>;
+		battery,chg_float_voltage = <4400>;
+#endif
+		battery,pre_afc_work_delay = <2000>;
+		battery,pre_wc_afc_work_delay = <4000>;
+		battery,pre_afc_input_current = <500>;
+		battery,pre_wc_afc_input_current = <500>;
+		battery,prepare_ta_delay = <0>;
+		battery,swelling_high_rechg_voltage = <4050>;
+#if defined(R0S_HW_REV)
+		battery,swelling_low_rechg_voltage = <4270>;
+#else
+		battery,swelling_low_rechg_voltage = <4250>;
+#endif
+		battery,siop_icl = <1200>;
+		battery,siop_fcc = <1800>;
+		battery,siop_hv_icl = <700>;
+		battery,siop_hv_icl_2nd = <550>;
+		battery,siop_hv_fcc = <1800>;
+		battery,siop_apdo_icl = <1000>;
+		battery,siop_apdo_fcc = <2000>;
+		battery,siop_wpc_icl = <600>;
+		battery,siop_wpc_fcc = <1000 500 100>;
+#if defined(R0S_HW_REV)
+		battery,siop_hv_wpc_icl = <600>;
+#else
+		battery,siop_hv_wpc_icl = <700>;
+#endif
+		battery,siop_hv_wpc_fcc = <1000 500 100>;
+		battery,siop_store_hv_wpc_icl = <450>;
+		battery,store_mode_buckoff;
+#if defined(R0S_HW_REV)
+		battery,temp_table_LRP_45W = <385 365>;
+#else
+		battery,temp_table_LRP_45W = <410 400 390 380 400 380 380 360 1700 3400 1100 2200>;
+#endif
+		battery,rp_current_rp1 = <500>;
+		battery,rp_current_rp2 = <1500>;
+		battery,rp_current_rp3 = <3000>;
+		battery,rp_current_rdu_rp3 = <2100>;
+		battery,rp_current_abnormal_rp3 = <1800>;
+		battery,pd_charging_charge_power = <15000>;
+		battery,max_charging_current = <3150>;
+		battery,store_mode_charging_max = <70>;
+		battery,store_mode_charging_min = <60>;
+		battery,wireless_cc_cv = <85>;
+		battery,wireless_otg_input_current = <900>;
+#if defined(R0S_HW_REV)
+		battery,age_data = <0 4420 4350 4370 93 300 4400 4330 4350 92 400 4380 4310 4330 91 700 4360 4290 4310 90 1000 4310 4240 4260 89>;
+#else
+		battery,age_data = <0 4400 4330 4350 93 300 4380 4310 4330 92 400 4360 4290 4310 91 700 4340 4270 4290 90 1000 4290 4220 4240 89>;
+#endif
+		battery,max_input_voltage = <9000>;
+		battery,max_input_current = <3000>;
+		battery,cisd_alg_index = <8>;
+#if defined(R0S_HW_REV)
+		battery,cisd_max_voltage_thr = <4470>;
+#else
+		battery,cisd_max_voltage_thr = <4450>;
+#endif
+		battery,ignore_cisd_index = <0 0>;
+		battery,ignore_cisd_index_d = <0 80>;
+#if defined(R0S_HW_REV)
+		battery,expired_time = <9600>;
+		battery,recharging_expired_time = <5400>;
+		battery,battery_full_capacity = <3700>;
+		battery,ttf_capacity = <3195>;
+		battery,cv_data = <2603 850 1255 2475 860 1224 2242 870 1173 2079 880 1112 1930 890 1057 1696 900 978 1578 900 919 1585 910 919 1393 920 830 1224 930 745 1126 940 641 947 950 521 816 960 377 680 970 217 626 980 126 591 990 77 532 1000 0>;
+#elif defined(G0S_HW_REV)
+		battery,expired_time = <8640>;
+		battery,recharging_expired_time = <5400>;
+		battery,battery_full_capacity = <4500>;
+		battery,ttf_capacity = <3877>;
+		battery,cv_data = <3063 850 1183 2763 860 1101 2436 870 1039 2357 880 1011 2186 890 951 1832 900 875 1621 910 783 1516 914 731 1271 920 660 1181 930 547 1039 940 454 921 950 311 831 960 205 760 970 146 708 980 100 680 990 60 660 1000 0>;
+#else
+		battery,expired_time = <8700>;
+		battery,recharging_expired_time = <5400>;
+		battery,battery_full_capacity = <5000>;
+		battery,ttf_capacity = <4019>;
+		battery,cv_data = <2746 850 1306 2662 860 1259 2480 870 1189 2305 880 1137 2160 890 1063 1890 900 985 1746 910 906 1546 920 804 1396 930 681 1202 940 566 1040 950 417 895 960 251 807 970 200 785 980 108 682 990 47 482 1000 0>;
+#endif
+		io-channels = <&s2mps25_gpadc>, <14>, <&s2mps25_gpadc>, <4>, <&s2mps25_gpadc>, <3>, <&s2mps25_gpadc>, <14>, <&s2mps25_gpadc>, <13>;
+		io-channel-names = "adc-temp", "adc-chg-temp", "adc-in-bat", "adc-wpc-temp", "adc-usb-temp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&ovp_sig_flagb_default>, <&ovp_pwr_flagb_default>;
+		battery,wireless_charger_name = "mfc-charger";
+		battery,temp_adc_type = <1>;
+		battery,dchg_temp_check_type = <2>;
+		battery,dchg_thermal_source = <3>;
+#if defined(R0S_HW_REV)
+		battery,temp_table_adc = <313 345 383 458 541 634 739 862 1005 1168 1326 1525 1739 1972 2211 2466 2699 2922 3119 3304 3464 3594 3700>;
+		battery,temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,usb_temp_table_adc = <313 341 383 453 536 630 738 867 1010 1176 1353 1556 1772 2004 2240 2484 2717 2939 3141 3316 3470 3602 3701>;
+		battery,usb_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,chg_temp_table_adc = <187 210 282 373 451 549 653 772 874 1028 1206 1407 1610 1855 2104 2389 2630 2865 3061 3269 3436 3575 3694>;
+		battery,chg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,wpc_temp_table_adc = <313 345 383 458 541 634 739 862 1005 1168 1326 1525 1739 1972 2211 2466 2699 2922 3119 3304 3464 3594 3700>;
+		battery,wpc_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+#elif defined(G0S_HW_REV)
+		battery,temp_table_adc = <313 345 400 460 554 642 750 876 1016 1178 1358 1551 1775 2005 2219 2476 2701 2933 3136 3310 3462 3600 3699>;
+		battery,temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,usb_temp_table_adc = <313 341 382 452 532 625 731 860 1002 1168 1351 1557 1772 2004 2236 2482 2718 2935 3138 3312 3466 3596 3696>;
+		battery,usb_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,chg_temp_table_adc = <187 240 320 405 490 578 685 808 946 1106 1283 1470 1702 1933 2190 2407 2629 2880 3092 3275 3430 3580 3685>;
+		battery,chg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,wpc_temp_table_adc = <313 345 400 460 554 642 750 876 1016 1178 1358 1551 1775 2005 2219 2476 2701 2933 3136 3310 3462 3600 3699>;
+		battery,wpc_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+#else
+		battery,temp_table_adc = <318 367 422 489 571 663 773 896 1042 1203 1384 1587 1802 2026 2258 2494 2723 2942 3146 3324 3473 3601 3706>;
+		battery,temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,usb_temp_table_adc = <249 298 365 443 530 621 730 860 1001 1169 1353 1547 1756 1974 2208 2443 2679 2887 3087 3252 3408 3527 3636>;
+		battery,usb_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,chg_temp_table_adc = <198 232 285 344 413 498 590 730 865 1009 1191 1372 1560 1752 1960 2213 2491 2716 2928 3111 3276 3410 3486>;
+		battery,chg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,wpc_temp_table_adc = <318 367 422 489 571 663 773 896 1042 1203 1384 1587 1802 2026 2258 2494 2723 2942 3146 3324 3473 3601 3706>;
+		battery,wpc_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+#endif
+#if (defined(R0S_HW_REV) && R0S_HW_REV >= 23) || (defined(G0S_HW_REV) && G0S_HW_REV >= 23)
+		battery,dchg_temp_table_adc = <1460000 1435000 1413000 1382000 1355000 1323000 1283000 1237000 1186000 1127000 1061000 994000 904000 817000 740000 638000 552000 459000 378000 307000 260000 194000 150000>;
+		battery,dchg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,dchg_temp_offset = <0x4c4b40>;
+#elif defined(R0S_HW_REV) || defined(G0S_HW_REV)
+		battery,dchg_temp_table_adc = <110000 118000 127000 142000 176000 208000 259000 310000 389000 457000 543000 622000 718000 824000 935000 1041000 1146000 1246000 1339000 1422000 1485000 1535000 1575000>;
+		battery,dchg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+		battery,dchg_temp_offset = <0x00>;
+#else
+		battery,dchg_temp_table_adc = <102532 110843 126574 149375 178296 215832 255714 316710 377706 441048 523158 597614 683800 768104 870366 988282 1108426 1224612 1320798 1412292 1487364 1550052 1589550>;
+		battery,dchg_temp_table_data = <900 850 800 750 700 650 600 550 500 450 400 350 300 250 200 150 100 50 0 (-50) (-100) (-150) (-200)>;
+#endif
+#if defined(R0S_HW_REV)
+		battery,standard_curr = <2680>;
+		battery,max_charging_charge_power = <25000>;
+		battery,high_temp_float = <4200>;
+		battery,low_temp_float = <4420>;
+#elif defined(G0S_HW_REV)
+		battery,standard_curr = <4080>;
+		battery,max_charging_charge_power = <45000>;
+		battery,high_temp_float = <4200>;
+		battery,low_temp_float = <4400>;
+#else
+		battery,standard_curr = <4530>;
+		battery,max_charging_charge_power = <45000>;
+		battery,high_temp_float = <4200>;
+		battery,low_temp_float = <4400>;
+#endif
+		battery,chg_ocp_current = <0>;
+		battery,chg_ocp_dtc = <100>;
+#if defined(R0S_HW_REV)
+		battery,wpc_high_temp_15w = <415>;
+		battery,wpc_high_temp_recovery_15w = <375>;
+		battery,wpc_step_limit_temp = <395 380>;
+		battery,wpc_step_limit_fcc = <2550 2550>;
+		battery,wpc_step_limit_fcc_12w = <2550 2550>;
+		battery,wpc_step_limit_fcc_15w = <2250 2400>;
+#elif defined(G0S_HW_REV)
+		battery,wpc_step_limit_temp = <390 370>;
+		battery,wpc_step_limit_fcc = <3150 3150>;
+		battery,wpc_step_limit_fcc_12w = <3150 3150>;
+		battery,wpc_step_limit_fcc_15w = <2200 2600>;
+#else
+		battery,wpc_step_limit_temp = <390 370>;
+		battery,wpc_step_limit_fcc = <3150 3150>;
+		battery,wpc_step_limit_fcc_12w = <3150 3150>;
+		battery,wpc_step_limit_fcc_15w = <2400 2700>;
+#endif
+		battery,siop_scenarios = <20 0>;
+		battery,siop_curr_type_num = <3>;
+		battery,siop_icl_20 = <1000 1000 1000>;
+		battery,siop_fcc_20 = <65535 65535 65535>;
+		battery,siop_icl_0 = <65535 65535 65535>;
+		battery,siop_fcc_0 = <100 100 100>;
+		battery,temp_table_LRP_NORMAL = <900 380 380 370 900 380 380 360 0 0 0 0>;
+		battery,temp_table_LRP_25W = <400 390 380 370 400 380 380 360 1700 3400 1100 2200>;
+		battery,health_condition = <900 75 1200 65 1500 55>;
+#if defined(R0S_HW_REV)
+		battery,step_chg_type = <62>;
+		battery,step_chg_en_in_factory;
+		battery,step_chg_step = <2>;
+		battery,step_chg_charge_power = <12000>;
+		battery,step_chg_cond = <70 100 70 100 70 100 70 100 70 100>;
+		battery,step_chg_cond_curr = <2650 2650>;
+		battery,step_chg_curr = <3150 2650>;
+		battery,step_chg_vfloat = <4280 4420>;
+#else
+		battery,step_chg_type = <0>;
+#endif
+		battery,dc_step_chg_type = <233>;
+		battery,dc_step_chg_charge_power = <22000>;
+		battery,dc_step_chg_step = <3>;
+#if defined(R0S_HW_REV)
+		battery,dc_step_chg_cond_vol = <4180 4290 4420>;
+		battery,dc_step_chg_val_vfloat = <4180 4290 4420>;
+		battery,dc_step_chg_val_iout = <4360 3330 2650>;
+		battery,dc_step_chg_iin_check_cnt = <3>;
+		battery,dc_step_chg_cond_soc = <40 65 100 40 65 100 40 65 100 40 65 100 40 65 100>;
+#elif defined(G0S_HW_REV)
+		battery,dc_step_chg_cond_vol = <4150 4300 4400>;
+		battery,dc_step_chg_val_vfloat = <4150 4300 4400>;
+		battery,dc_step_chg_val_iout = <8400 5860 4080>;
+		battery,dc_step_chg_iin_check_cnt = <3>;
+		battery,dc_step_chg_cond_soc = <25 55 100 25 55 100 25 55 100 25 55 100 25 55 100>;
+#else
+		battery,dc_step_chg_cond_vol = <4150 4300 4400>;
+		battery,dc_step_chg_val_vfloat = <4150 4300 4400>;
+		battery,dc_step_chg_val_iout = <8490 6490 4490>;
+		battery,dc_step_chg_iin_check_cnt = <3>;
+		battery,dc_step_chg_cond_soc = <20 55 100 20 55 100 20 55 100 20 55 100 20 55 100>;
+#endif
+		battery,dis_auto_shipmode_temp_ctrl;
+		battery,icl_by_tx_gear = <1100>;
+		battery,fcc_by_tx_gear = <1400>;
+#if defined(R0S_HW_REV)
+		battery,fcc_by_tx = <500>;
+#else
+		battery,fcc_by_tx = <800>;
+#endif
+		battery,tx_stop_capacity = <30>;
+		battery,tx_minduty_default = <20>;
+		battery,tx_minduty_5V = <50>;
+		battery,tx_ping_duty_default = <40>;
+		battery,tx_ping_duty_no_ta = <40>;
+		battery,tx_uno_iout = <1500>;
+		battery,tx_mfc_iout_gear = <1500>;
+		battery,tx_mfc_iout_phone = <1100>;
+		battery,tx_mfc_iout_phone_5v = <300>;
+		battery,tx_mfc_iout_lcd_on = <900>;
+		battery,tx_5v_disable;
+		battery,phm_vout_ctrl_dev = <8>;
+		battery,nv_wc_headroom = <6>;
+#if defined(R0S_HW_REV) || defined(G0S_HW_REV)
+		battery,wpc_vout_ctrl_lcd_on;
+		battery,wpc_flicker_wa_input_limit_current = <500>;
+#endif
+		battery,wpc_warm_fod;
+#if defined(R0S_HW_REV)
+		battery,ttf_hv_charge_current = <2636>;
+		battery,ttf_hv_wireless_charge_current = <1427>;
+		battery,ttf_wireless_charge_current = <864>;
+		battery,ttf_dc25_charge_current = <3280>;
+#elif defined(G0S_HW_REV)
+		battery,ttf_hv_charge_current = <2728>;
+		battery,ttf_dc25_charge_current = <4095>;
+		battery,ttf_dc45_charge_current = <4918>;
+		battery,ttf_wireless_charge_current = <861>;
+		battery,ttf_hv_wireless_charge_current = <1395>;
+#else
+		battery,ttf_hv_charge_current = <2692>;
+		battery,ttf_dc25_charge_current = <4433>;
+		battery,ttf_dc45_charge_current = <5360>;
+		battery,ttf_wireless_charge_current = <867>;
+		battery,ttf_hv_wireless_charge_current = <1360>;
+#endif
+	};
+};

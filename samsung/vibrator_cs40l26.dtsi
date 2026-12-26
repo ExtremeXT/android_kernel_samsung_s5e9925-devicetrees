@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+	motor_int_default: motor-int {
+		samsung,pins = "gpa2-2";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+	};
+};
+
+&pinctrl_7 {
+	motor_rst_default: motor-rst {
+		samsung,pins = "gpg0-0";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&i3c_9 {
+	status = "okay";
+	i2c-scl-hz = <400000>;
+
+	cs40l26a: cs40l26a@40 {
+		#sound-dai-cells = <1>;
+		compatible = "cirrus,cs40l26a";
+		reg = <0x40 0x00 0x10>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&motor_int_default>, <&motor_rst_default>;
+		irq-gpio = <&gpa2>, <2 0>;
+		reset-gpios = <&gpg0>, <0 0>;
+		cirrus,fw-defer;
+		cirrus,pm-timer-timeout-ticks4 = <0>;
+#if defined(R0S_HW_REV)
+		cirrus,asp-gain-scale-pct = <58>;
+#elif defined(G0S_HW_REV)
+		cirrus,asp-gain-scale-pct = <68>;
+#else
+		cirrus,asp-gain-scale-pct = <73>;
+#endif
+		samsung,high_temp_ref = <48>;
+		samsung,high_temp_percent = <65>;
+
+		svc-le1 {
+			cirrus,min = <671>;
+			cirrus,max = <1509>;
+			cirrus,index = <1>;
+		};
+
+		svc-le2 {
+			cirrus,min = <1510>;
+			cirrus,max = <2348>;
+			cirrus,index = <2>;
+		};
+
+		svc-le3 {
+			cirrus,min = <2349>;
+			cirrus,max = <3356>;
+			cirrus,index = <3>;
+		};
+	};
+};

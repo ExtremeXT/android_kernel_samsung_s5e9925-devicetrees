@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+&pinctrl_0 {
+	if_pmic_irq: if_pmic_irq {
+		samsung,pins = "gpa0-0";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+	};
+};
+
+&hsi2c_24 {
+	#address-cells = <0x01>;
+	#size-cells = <0>;
+	status = "okay";
+
+	max77705: max77705@66 {
+		status = "okay";
+		compatible = "maxim,max77705";
+		reg = <0x66>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&if_pmic_irq>;
+		max77705,irq-gpio = <&gpa0>, <0 1>;
+		max77705,wakeup;
+		max77705,fw_product_id = <0x08>;
+#if (defined(R0S_HW_REV) && (R0S_HW_REV == 24 || R0S_HW_REV == 25)) || (defined(G0S_HW_REV) && (G0S_HW_REV == 24 || G0S_HW_REV == 25))
+		max77705,extra_fw_enable = <1>;
+#else
+		max77705,extra_fw_enable = <0>;
+#endif
+		max77705,support-audio;
+		max77705,bc1p2_retry_count = <2>;
+#if defined(R0S_HW_REV)
+		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 2b 21 dc c0];
+#elif defined(G0S_HW_REV)
+		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 51 21 dc c0];
+#else
+		max77705,snkcap_data = [04 2c 91 01 36 c8 d0 02 00 c8 90 41 8b 53 21 dc c0];
+#endif
+
+		max77705_pdic {
+			status = "okay";
+			compatible = "maxim,max77705_pdic";
+			support_pd_role_swap;
+		};
+	};
+};

@@ -1,0 +1,648 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2022 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ */
+
+#include "r0s/s5e9925-r0s_freq_hop.dtsi"
+#include "ddi_s6e3fac_data.dtsi"
+
+/ {
+	fragment@panel_drv {
+		target-path = "/";
+
+		__overlay__ {
+			panel_drv_0: panel_drv_0 {
+				status = "okay";
+				compatible = "samsung,panel-drv";
+				panel,id = <0>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&disp_rst_default &err_fg_default &disp_det_default &conn_det_default &disp_te_default &poc_spi_sleep_state_np &poc_spi_sleep_state_pd>;
+
+				s6e3fac_r0_power_ctrl: s6e3fac_r0_power_ctrl {
+
+					actions {
+
+						fac_r0_vci_set: vci-set {
+							type = <5>;
+							reg = <&ddi_vci>;
+							value = <3000000>;
+						};
+
+						fac_r0_vdd3_set: vdd3-set {
+							type = <5>;
+							reg = <&ddi_vdd3>;
+							value = <1800000>;
+						};
+
+						fac_r0_vci_on: vci-on {
+							type = <3>;
+							reg = <&ddi_vci>;
+						};
+
+						fac_r0_vdd3_on: vdd3-on {
+							type = <3>;
+							reg = <&ddi_vdd3>;
+						};
+
+						fac_r0_vddr_on: vddr-on {
+							type = <3>;
+							reg = <&ddr_vddr>;
+						};
+
+						fac_r0_vddr_off: vddr-off {
+							type = <4>;
+							reg = <&ddr_vddr>;
+						};
+
+						fac_r0_vci_off: vci-off {
+							type = <4>;
+							reg = <&ddi_vci>;
+						};
+
+						fac_r0_vdd3_off: vdd3-off {
+							type = <4>;
+							reg = <&ddi_vdd3>;
+						};
+
+						fac_r0_delay_1ms: delay-1ms {
+							type = <1>;
+							value = <1>;
+						};
+
+						fac_r0_delay_5ms: delay-5ms {
+							type = <1>;
+							value = <5>;
+						};
+
+						fac_r0_delay_10ms: delay-10ms {
+							type = <1>;
+							value = <10>;
+						};
+
+						fac_r0_reset_high: reset-high {
+							type = <7>;
+							gpio = <&disp_reset>;
+						};
+
+						fac_r0_reset_low: reset-low {
+							type = <8>;
+							gpio = <&disp_reset>;
+						};
+					};
+
+					sequences {
+						panel_boot_on = <&fac_r0_vci_set &fac_r0_vdd3_set &fac_r0_vci_on &fac_r0_vdd3_on &fac_r0_vddr_on>;
+						panel_power_on = <&fac_r0_vci_on &fac_r0_vdd3_on &fac_r0_vddr_on &fac_r0_delay_10ms &fac_r0_reset_high &fac_r0_delay_5ms>;
+						panel_power_off = <&fac_r0_reset_low &fac_r0_delay_1ms &fac_r0_vddr_off &fac_r0_delay_1ms &fac_r0_vdd3_off &fac_r0_vci_off>;
+					};
+				};
+
+				panels {
+
+					s6e3fac_rainbow_r0: s6e3fac_rainbow_r0 {
+						ddi = <&s6e3fac>;
+						display-mode = <&r0s_panel_display_modes>;
+						power-ctrl = <&s6e3fac_r0_power_ctrl>;
+						freq-hop = <&r0s_freq_hop_table>;
+						dqe-suffix = "s6e3fac_r0";
+						id-mask = <0x800040 0xa03ff0 0x800050 0xa03ff0 0x800060 0xa03ff0 0x00 0x00>;
+					};
+				};
+
+				panel-lut {
+					panel_1 = <&s6e3fac_rainbow_r0>;
+				};
+
+				gpios {
+
+					disp_reset: disp-reset {
+						gpios = <&gpc7 0 1>;
+						dir = <0>;
+						irq-type = <0>;
+					};
+
+					disp_det: disp-det {
+						gpios = <&gpa3 5 1>;
+						dir = <1>;
+						irq-type = <2>;
+
+						irq-pend {
+							reg = <0x00 0x15850a34 0x00>;
+							bit = <2>;
+						};
+					};
+
+					err_fg: err-fg {
+						gpios = <&gpa2 0 0>;
+						dir = <1>;
+						irq-type = <8193>;
+					};
+
+					conn_det: conn-det {
+						gpios = <&gpa1 0 0>;
+						dir = <1>;
+						irq-type = <8193>;
+					};
+
+					disp_te: disp-te {
+						gpios = <&gpg2 0 0>;
+						dir = <1>;
+						irq-type = <0>;
+					};
+				};
+
+				regulators {
+
+					ddi_vci: ddi-vci {
+						regulator = <&s_l20_reg>;
+						type = <1>;
+						def-voltage = <3000000>;
+					};
+
+					ddi_vdd3: ddi-vdd3 {
+						regulator = <&l12_reg>;
+						type = <1>;
+						def-voltage = <1800000>;
+					};
+
+					ddr_vddr: ddr-vddr {
+						regulator = <&fixed_regulator0>;
+						type = <1>;
+						def-voltage = <1600000>;
+					};
+				};
+			};
+		};
+	};
+};
+
+&dsim_modes {
+
+	dsim-modes {
+
+		1080x2340@120hs {
+			mode-name = "1080x2340@120hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <3419>;
+		};
+
+		1080x2340@60phs {
+			mode-name = "1080x2340@60phs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <3419>;
+		};
+
+		1080x2340@30phs {
+			mode-name = "1080x2340@30phs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <3419>;
+		};
+
+		1080x2340@24phs {
+			mode-name = "1080x2340@24phs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <3419>;
+		};
+
+		1080x2340@10phs {
+			mode-name = "1080x2340@10phs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <3419>;
+		};
+
+		1080x2340@96hs {
+			mode-name = "1080x2340@96hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <5175>;
+		};
+
+		1080x2340@48phs {
+			mode-name = "1080x2340@48phs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <5175>;
+		};
+
+		1080x2340@60hs {
+			mode-name = "1080x2340@60hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <10442>;
+		};
+
+		1080x2340@48hs {
+			mode-name = "1080x2340@48hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <13954>;
+		};
+
+		1080x2340@30hs {
+			mode-name = "1080x2340@30hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <13954>;
+		};
+
+		1080x2340@24hs {
+			mode-name = "1080x2340@24hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <13954>;
+		};
+
+		1080x2340@10hs {
+			mode-name = "1080x2340@10hs";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <13954>;
+		};
+
+		1080x2340@60ns {
+			mode-name = "1080x2340@60ns";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <10442>;
+		};
+
+		1080x2340@48ns {
+			mode-name = "1080x2340@48ns";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <13954>;
+		};
+
+		1080x2340@30ns {
+			mode-name = "1080x2340@30ns";
+			pmsk = <0x05 0x59 0x00 0xac00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00>;
+			hs-clk = <1362>;
+			esc-clk = <20>;
+			cmd_underrun_cnt = <24489>;
+		};
+	};
+};
+
+/ {
+	fragment@panel_display_mode {
+		target-path = "/";
+
+		__overlay__ {
+
+			r0s_panel_display_modes: r0s_panel_display_modes {
+				native-mode = <&r0s_panel_display_mode_1080x2340_120hs>;
+				exposed-mode = <&r0s_panel_display_mode_1080x2340_120hs &r0s_panel_display_mode_1080x2340_60hs_120hs &r0s_panel_display_mode_1080x2340_30hs_120hs &r0s_panel_display_mode_1080x2340_24hs_120hs &r0s_panel_display_mode_1080x2340_10hs_120hs &r0s_panel_display_mode_1080x2340_96hs &r0s_panel_display_mode_1080x2340_48hs_96hs &r0s_panel_display_mode_1080x2340_60hs &r0s_panel_display_mode_1080x2340_30hs_60hs &r0s_panel_display_mode_1080x2340_48hs &r0s_panel_display_mode_1080x2340_24hs_48hs &r0s_panel_display_mode_1080x2340_10hs_48hs &r0s_panel_display_mode_1080x2340_60ns &r0s_panel_display_mode_1080x2340_30ns>;
+
+				r0s_panel_display_mode_1080x2340_120hs: r0s_panel_display_mode_1080x2340_120hs {
+					id = "1080x2340_120HS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <120>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <120>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <3419>;
+				};
+
+				r0s_panel_display_mode_1080x2340_60hs_120hs: r0s_panel_display_mode_1080x2340_60hs_120hs {
+					id = "1080x2340_60HS_120HS_TE_HW_SKIP_1";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <60>;
+					refresh_mode = <2>;
+					panel_refresh_rate = <120>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <1>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <3419>;
+				};
+
+				r0s_panel_display_mode_1080x2340_30hs_120hs: r0s_panel_display_mode_1080x2340_30hs_120hs {
+					id = "1080x2340_30HS_120HS_TE_HW_SKIP_3";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <30>;
+					refresh_mode = <2>;
+					panel_refresh_rate = <120>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <3>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <3419>;
+				};
+
+				r0s_panel_display_mode_1080x2340_24hs_120hs: r0s_panel_display_mode_1080x2340_24hs_120hs {
+					id = "1080x2340_24HS_120HS_TE_HW_SKIP_4";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <24>;
+					refresh_mode = <2>;
+					panel_refresh_rate = <120>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <4>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <3419>;
+				};
+
+				r0s_panel_display_mode_1080x2340_10hs_120hs: r0s_panel_display_mode_1080x2340_10hs_120hs {
+					id = "1080x2340_10HS_120HS_TE_HW_SKIP_11";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <10>;
+					refresh_mode = <2>;
+					panel_refresh_rate = <120>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <11>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <3419>;
+				};
+
+				r0s_panel_display_mode_1080x2340_96hs: r0s_panel_display_mode_1080x2340_96hs {
+					id = "1080x2340_96HS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <96>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <96>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <620 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <5175>;
+				};
+
+				r0s_panel_display_mode_1080x2340_48hs_96hs: r0s_panel_display_mode_1080x2340_48hs_96hs {
+					id = "1080x2340_48HS_96HS_TE_HW_SKIP_1";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <48>;
+					refresh_mode = <2>;
+					panel_refresh_rate = <96>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <1>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <620 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <5175>;
+				};
+
+				r0s_panel_display_mode_1080x2340_60hs: r0s_panel_display_mode_1080x2340_60hs {
+					id = "1080x2340_60HS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <60>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <60>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <2396 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <10442>;
+				};
+
+				r0s_panel_display_mode_1080x2340_30hs_60hs: r0s_panel_display_mode_1080x2340_30hs_60hs {
+					id = "1080x2340_30HS_60HS_TE_HW_SKIP_1";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <30>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <60>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <1>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <1200 1196 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <6931>;
+				};
+
+				r0s_panel_display_mode_1080x2340_48hs: r0s_panel_display_mode_1080x2340_48hs {
+					id = "1080x2340_48HS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <48>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <48>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <3576 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <13954>;
+				};
+
+				r0s_panel_display_mode_1080x2340_24hs_48hs: r0s_panel_display_mode_1080x2340_24hs_48hs {
+					id = "1080x2340_24HS_48HS_TE_SW_SKIP_1";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <24>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <48>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <1>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <1496 2084 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <7785>;
+				};
+
+				r0s_panel_display_mode_1080x2340_10hs_48hs: r0s_panel_display_mode_1080x2340_10hs_48hs {
+					id = "1080x2340_10HS_48HS_TE_SW_SKIP_4";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <10>;
+					refresh_mode = <1>;
+					panel_refresh_rate = <48>;
+					panel_refresh_mode = <1>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <4>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <1496 2084 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <7785>;
+				};
+
+				r0s_panel_display_mode_1080x2340_60ns: r0s_panel_display_mode_1080x2340_60ns {
+					id = "1080x2340_60NS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <60>;
+					refresh_mode = <0>;
+					panel_refresh_rate = <60>;
+					panel_refresh_mode = <0>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <10442>;
+				};
+
+				r0s_panel_display_mode_1080x2340_48ns: r0s_panel_display_mode_1080x2340_48ns {
+					id = "1080x2340_48NS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <48>;
+					refresh_mode = <0>;
+					panel_refresh_rate = <48>;
+					panel_refresh_mode = <0>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <620 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <13954>;
+				};
+
+				r0s_panel_display_mode_1080x2340_30ns: r0s_panel_display_mode_1080x2340_30ns {
+					id = "1080x2340_30NS";
+					width = <1080>;
+					height = <2340>;
+					refresh_rate = <30>;
+					refresh_mode = <0>;
+					panel_refresh_rate = <30>;
+					panel_refresh_mode = <0>;
+					panel_te_st = <0>;
+					panel_te_ed = <0>;
+					panel_te_sw_skip_count = <0>;
+					panel_te_hw_skip_count = <0>;
+					panel_h_porch = <0 0 0>;
+					panel_v_porch = <28 0 0>;
+					dsc_en = <1>;
+					dsc_cnt = <2>;
+					dsc_slice_num = <2>;
+					dsc_slice_w = <540>;
+					dsc_slice_h = <117>;
+					cmd_lp_ref = <24489>;
+				};
+			};
+		};
+	};
+};
